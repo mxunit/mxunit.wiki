@@ -1,16 +1,11 @@
-{note}
-:: DRAFT ::
 *This is a new work in progress.*
-Comments and suggestions encouraged\!
-{note}
+Comments and suggestions encouraged!
 
  * '?' indicates that it has not been tested. Any users of those engines are encouraged to test those features and let us know what you find (writing a patch is even better!).
  
-{center}
-||h5.Feature||h5.CF9||h5.CF8||h5.CF7||h5.Railo||h5.OBD|
+|_.Feature|_.CF9|_.CF8|_.CF7|_.Railo|_.OBD|
 |Ant           |Yes|Yes|Yes|Yes|Yes|
 |Assertions    |Yes|Yes|Yes|Yes|Yes|
 |Dataproviders |Yes|Yes|No| Partial | ? |
 |Mocking       | Yes| Yes | No | Yes | ? |
 |Plugin        | Yes | Yes | Yes | Yes | ? |
-{center}
