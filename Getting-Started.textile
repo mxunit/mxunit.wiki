@@ -3,4 +3,4 @@ h4. After [[installing MXUnit|Install MXUnit]] , move on to [[Testing Basics|Tes
 * [[Features & Engine Support Info]]
 * [[Installation Requirements]]
 * [[Install MXUnit]]
-* [[MXUnit Install Screencast]]
+* [[MXUnit Install Screencast|http://youtu.be/YWO6IVrfFQY]]
