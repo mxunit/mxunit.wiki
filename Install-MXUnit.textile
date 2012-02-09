@@ -10,8 +10,8 @@ This should be the easiest part\! Download, unzip, and test ...&nbsp; You can al
 
 
 2. Unzip to your webroot; e.g., C:\Inetpub\wwwroot\
-{color:darkred}{*}Note:* The MXUnit framework can exist in any ColdFusion context -in the webroot or in the custom tags.
-{color:darkred}{*}However{*}, The examples assume installation directly under the webroot.
+*Note:* The MXUnit framework can exist in any ColdFusion context -in the webroot or in the custom tags.
+*However*, the examples assume installation directly under the webroot.
 
 !assets/install-unzip.png!
 
