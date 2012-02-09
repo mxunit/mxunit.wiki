@@ -1,8 +1,8 @@
 MXUnit is a proven and robust test framework and Eclipse plugin used by the some of the best ColdFusion developers around the world.
 
 ## Quick Links
-  * [[Getting Started|Getting+Started]]
-  * [[Installing The Eclipse Plugin|Install+the+Eclipse+Plugin]]
+  * [[Getting Started|Getting-Started]]
+  * [[Installing The Eclipse Plugin|Install-the-Eclipse-Plugin]]
   * [[The MXUnit Blog|http://blog.mxunit.org]]
 
 ## Support
