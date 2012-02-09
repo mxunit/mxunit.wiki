@@ -6,11 +6,11 @@ h2. MXUnit 2.0
 * Windows, Linux, Mac
 * Recommended: Eclipse, CFEclipse, or ColdFusion Builder
 
-{note}
+h3. Please Note:
+
 For Railo and Open Blue Dragon, _most_ features work as expected, however, some features (such as the DataProviders) do not work as they would on Adobe ColdFusion.
 
-Please file compatibility issues, and patches :-), at http://jira.mxunit.org/secure/IssueNavigator.jspa?reset=true&mode=hide&pid=10000
-{note}
+Please file compatibility issues, and patches :-), at [[https://github.com/mxunit/mxunit/issues]]
 
 h2. MXUnit 1.x
 
