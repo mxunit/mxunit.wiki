@@ -1,0 +1,44 @@
+Verifying Order _(NOTE: Although built into MightyMock, this has not yet been wired into MXUnit)_
+
+Frequently you will want to know if and how your mock executed and compare that with expectations. MightyMock gives you the ability to intuitively establish expectations and perform flexible verification. Instead of wiring this into a mock, we create an OrderedExpectation object and pass in the mocks to be verified:
+
+```
+<cfset mock.one().returns() />
+<cfset mock.two().returns() />
+<cfset mock.three().returns() />
+
+<!--- Inject mock into component and run it ... --->
+
+
+
+<!--- Ok, now let's see what happened:--->
+
+<cfset order = orderedExpectation(mock) />
+
+<cfset order.one().
+	two().
+	three().
+	verify() />
+```
+
+If your collaborator invokes several different mocks, simply pass in a list of the mocks to be verified into the OrderedExpecation constructor. For example, if your collaborator does something like this:
+
+
+```
+<cffunction name="myMethod">
+  <cfset myFirstObj.doSomething('foo') />
+  <cfset mySecondObj.doSomethingElse('bar') />
+  <cfset myThirdObj.doSomethingDifferent('foobar') />
+</cffunction>
+```
+
+After creating mocks for myFirstObj, mySecondObj, and myThirdObj, you can verify the order of the call like this:
+
+```
+<cfset order = orderedExpectation( myFirstObj, mySecondObj, myThirdObj) />
+
+<cfset order.doSomething('foo').
+	doSomethingElse('bar').
+	doSomethingDifferent('foobar').
+	verify() />
+```

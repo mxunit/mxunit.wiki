@@ -1,0 +1,24 @@
+h2. *Installing the MXUnit Framework*
+
+This should be the easiest part\! Download, unzip, and test ...&nbsp; You can also [[watch the video|MXUnit Install Screencast]] if you're so inclined
+
+
+1. [[Download|https://github.com/downloads/mxunit/mxunit/mxunit-2.1.0.zip]] the latest version ...
+
+
+!assets/install-download.png!
+
+
+2. Unzip to your webroot; e.g., C:\Inetpub\wwwroot\
+{color:darkred}{*}Note:* The MXUnit framework can exist in any ColdFusion context -in the webroot or in the custom tags.
+{color:darkred}{*}However{*}, The examples assume installation directly under the webroot.
+
+!assets/install-unzip.png!
+
+
+3. Test the install by pointing your web browser to the installation; e.g., [[http://localhost:8500/mxunit/index.cfm|http://localhost:8500/mxunit/index.cfm]] You should see this:
+
+ !assets/install-test.png!
+
+
+4. Write some good clean code that works.

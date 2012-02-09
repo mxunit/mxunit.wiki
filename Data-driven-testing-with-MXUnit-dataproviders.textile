@@ -1,0 +1,71 @@
+Data driven testing allows you to execute tests with a wide variety of input data. This can make creating and executing certain kinds of tests&nbsp; efficient and very powerful. Essentially, you provide a reference to a collection of data and MXUnit will iterate over that data and execute the test for each item in the collection.
+
+Here it is in action:
+```<cffunction name="setUp">
+  <cfset name_data = [['joe','taj','mary','juan','hans', 'bjork','chaksa'|]] />
+  <cfset myObject =&nbsp; createObject('component','com.foo.MyObject').init() />
+</cffunction>
+
+<cffunction name="testNameValidation" mxunit:dataprovider="name_data">
+  <cfargument name="name" hint="Each name item in the name_data array" />
+  <cfset assertTrue( myObject.validateName(name), "#name# not valid" ) />
+</cffunction>
+```To use data to drive tests, tell MXUnit about it using the mxunit:dataprovider annotation. This accepts a string name of some data that exists in the variables scope of the test. The mxunit:dataprovider annotation accepts the following types of data: array, query, list, and a CSV or Excel file. What's unique about these types of tests is that they accept parameters. The parameters represent the data you are using in your tests and may vary depending upon the type of the dataprovider. Note that this is invalid in ColdFusion: mxunit:dataprovider="#my_variable#" - this value must be a string.
+Consider the following examples:
+
+```<!--------------------------------------------------------------------
+           Example using a query:
+    query_data = queryNew('name');
+    queryAddRow(query_data,1);
+    querySetCell(query_data,'name','ed');
+   Note query name as a parameter
+-------------------------------------------------------------------->
+<cffunction name="testSomethingWithQuery" mxunit:dataprovider="query_data">
+  <cfargument name="q" hint="A query object" />
+  <cfset assertTrue( myObject.validateName(q.name), "#q.name# not valid." ) />
+</cffunction>
+```In this example we specify the name of a query that's in the variables scope of the test. We use this query name for the mxunit:dataprovider value. This test will be run once for each row in the query, and the value of "arguments.q" in this case will be the current row of the query.
+
+```<!-----------------------------------------------------------------
+    Example using a list (identical to array)
+    list_data = 'ed,joe,mary,jeff';
+    Note list item name as a parameter
+-------------------------------------------------------------------->
+
+<cffunction name="testSomethingWithList" mxunit:dataprovider="list_data">
+  <cfargument name="list_item" hint="Item in the list" />
+  <cfset assertTrue( myObject.validateName(list_item), "#list_item# not valid." ) />
+</cffunction>
+```Iterating over a list is essentially the same as an array. The data here is provided as a list of values. As in all mxunit:dataprovider types, pass in the _name_ of the data to the dataprovider.
+
+```<!----------------------------------------------------------------
+               Example using an Excel file
+             Note query name as a parameter
+------------------------------------------------------------------>
+<cfset names_excel = getDirectoryFromPath(getCurrentTemplatePath()) & "/dataproviders/names.xls">
+<cffunction name="testSomethingWithExcel" mxunit:dataprovider="names_excel">
+  <cfargument name="name_query" hint="Default behavior is to convert Excel with header names to query object.">
+  <cfset debug(myQuery)>
+  <cfset assertTrue( myObject.validateName(name_query.name), "#name_query.name# not valid." ) />
+</cffunction>
+```For the basic default excel behavior where you have an Excel file with named row headers, pass the name of the file reference to the mxunit:dataprovider. Then, treat the data as a query object, using the row headings as column names.
+
+```<!----------------------------------------------------------------
+   Fuzzy Goodness
+ ------------------------------------------------------------------>
+<cffunction name="testRandomPasswordGenerator" mxunit:dataprovider="1000">
+  <cfargument name="count" />
+  <cfset pwd = myObject.generateRandomPassword(seed=count) />
+  <cfset assert( myObject.isValidPassword(pwd), "#pwd# not valid. Occurred at iteration #count#" ) />
+</cffunction>
+```Sometimes it's useful to just iterate a number of times over some computation. You can do this with MXUnit simply by specify a positive integer to the mxunit:dataprovider.
+```/**
+* @mxunit:dataprovider myDataProvider
+*/```
+
+To use dataproviders in CFScript, use @mxunit:dataprovider NameOfDataProvider or @dataprovider NameOfDataProvider. 
+
+{note}@mxunit:dataprovider works with CF 9.0.1 and above. If you're on 9.0, stick with @dataprovider{note}
+
+
+To Do: Advanced Dataproviders (2D Arrays and Excel and CSVs with or without header rows).

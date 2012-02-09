@@ -1,0 +1,35 @@
+After you have [[created a mock|Creating a Mock]], you'll need to define behaviours on that mock. You need to specify which methods your component under test (CUT) will call on the mock object, along with the arguments that will be passed. You can also optionally define what data the methods should return.
+
+For example, if your CUT will call a method called _getName()_ with no arguments, and you want your mock to return "The Dude", your code would look like this:
+```
+<cfset myMock = mock() />
+<cfset myMock.getName().returns('The Dude') />
+```
+
+If your CUT will call a method called _getNameForUser()_ passing the value "dude" into the method as an argument, and you want your mock to return "The Dude", your code would look like this:
+```
+<cfset myMock = mock() />
+<cfset myMock.getNameForUser('dude').returns('The Dude') />
+```
+
+If your CUT will call a method called _setName()_ passing the value "The Dude" into the method as an argument, and you don't want the method to return anything, your code would look like this:
+```
+<cfset myMock = mock() />
+<cfset myMock.setName('The Dude').returns() />
+```
+
+You can also save yourself a few keystrokes by leaving out the _returns()_ entirely, if you don't want anything returned:
+```
+<cfset myMock = mock() />
+<cfset myMock.setName('The Dude') />
+```
+
+You can also use [[Argument Matching] to allow the CUT to call a particular method multiple times, with different arguments, provided you want the same result each time, for example:
+```
+<cfset myMock = mock() />
+<cfset myMock.getNameForUser('{string}').returns('The Dude') />
+```
+
+The above code will create a mock on which the _getNameForUser()_ method can be called multiple times, and it will accept any string argument, always returning the value "The Dude". For more information on which patters are supported for argument matching, see the [Argument Matching] section.
+
+Once you've defined the behaviour of your mock, you'll want to [inject it into the component under test|Injecting a Mock into a Component Under Test]].

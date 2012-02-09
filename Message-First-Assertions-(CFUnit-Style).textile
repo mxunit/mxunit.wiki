@@ -1,0 +1,47 @@
+Before I (Marc) began testing with MXUnit, I used CFUnit. It's a fine framework. Its assertion style adheres to the JUnit convention, which is "message-first", like so:
+
+```
+	<cffunction name="testAssertEqualsMessageFirstFailure">
+		<cfset expected = 1>
+		<cfset actual = 2>
+		<cfset assertEquals("here's my message",expected,actual)>
+	</cffunction>
+```
+This is all fine and good. However, many consider this an inconvenience, particularly when testing for equality (as opposed to using assertTrue()). The reason is that your assertion kind of negates the need for a message at times, and thus you see code like this all over the place:
+
+```	<cffunction name="testAssertEqualsMessageFirstFailure">
+		<cfset expected = 1>
+		<cfset actual = 2>
+		<cfset assertEquals("",expected,actual)>
+	</cffunction>
+```
+Again, no biggie. I got used to it and never paid it much mind. Nonetheless, MXUnit does not use message-first but instead uses message-optional assertions by 
+
+```	<cffunction name="testAssertEqualsMessageOptionalFailure">
+		<cfset expected = 1>
+		<cfset actual = 2>
+		<cfset assertEquals(expected,actual)>
+		<!--- optional message at end --->
+		<cfset assertEquals(expected,actual,"here's my message")>
+	</cffunction>
+```
+Now, by the time I started using MXUnit, I head a healthy set of tests built, and they all used message-first assertions. This created a problem for me: spend a few hours modifying all my tests to use message-optional? Or something else. I went with something else. MXUnit supports the ability to use message-first style assertions for the main assertions: assertEquals and assertTrue. You do this by calling setTestStyle("cfunit") in your tests. You can do this in individual tests or in the setUp function. And, in addition, you can mix and match if you choose (why you'd do that, I don't know). To make a test use message-optional assertions in a test case that is also using message-first assertions in other test functions, simply call setTestStyle("default"). Here's an example of all this:
+
+```	<cffunction name="setUp">
+		<cfset setTestStyle("cfunit")>
+	</cffunction>
+
+	<cffunction name="testAssertEqualsMessageFirstFailure">
+		<cfset expected = 1>
+		<cfset actual = 2>
+		<cfset assertEquals("my message",expected,actual)>
+	</cffunction>
+
+	<cffunction name="testAssertEqualsMessageOptionalFailure">
+		<cfset setTestStyle("default")>
+		<cfset expected = 1>
+		<cfset actual = 2>
+		<cfset assertEquals(expected,actual,"my message")>
+	</cffunction>
+```
+Eventually, I spent that few hours changing my tests to use message-optional assertions. Mostly because I think it makes them more maintainable and less confusing. So, please understand that setTestStyle("cfunit") is merely a convenience for those with existing tests who want to give MXUnit a try\! *{_}It's not the suggested method of testing with MXUnit._*

@@ -1,0 +1,51 @@
+Suppose you have a component you want to test (_MyComponent_) and that component calls a method on another component (_MyOtherComponent_) which returns a number needed by the 1st component:
+
+```
+<cfcomponent hint="Example Component To Mock" output="false">
+    
+   <cffunction name="myMethod">
+    	<cfargument name="foo" />
+    	<cfset myData = myOtherComponent.doSomething('foo') />
+    	<!--- Do something with myData --->
+    	<cfreturn true />
+   </cffunction>
+
+   <cffunction name="setMyOtherComponent">
+     <cfargument name='aCollaborator' type='MyOtherComponent' />
+      ...
+   </cffunction>
+
+</cfcomponent>
+```
+
+Using the MXUnit mocking facility, you can mock MyOtherComponent like this:
+
+```
+<cfcomponent extends="mxunit.framework.TestCase" output="false">
+    
+    <cffunction name="testMyComponentInteractions">
+    
+    	<!--- Our component under test (CUT) --->
+    	<cfset myComponent = createObject('component','MyComponent') />
+    
+    	<!--- Create the mock --->
+    	<cfset mockOtherComponent = mock() />
+    
+    	<!--- Define the behavior for our mock, including expected parameters --->
+    	<cfset mockOtherComponent.doSomething('foo').returns( 123456 ) />
+    
+    	<!--- Inject the mock into CUT --->
+    	<cfset myComponent.setMyOtherComponent(mockOtherComponent) />
+    
+    	<!--- Exercise MyComponent --->
+    	<cfset actual = myComponent.myMethod('foo') />
+   
+   	<!--- Perform some test --->  
+        <cfset assertEquals(actual,'cool and bad-ass')  /> 
+   </cffunction>
+   
+</cfcomponent>
+```
+
+What's important to consider here is the difference between mocking and stubbing. Here we are testing some data returned by our component under test (CUT). We're using
+the internal MXUnit mocking facilities to stub out the data returned by _MyOtherComponent_. *If* the CUT returned void, it makes it more difficult to test. In cases like that, we would use verification rather than testing the data (or state) returned by the CUT. See the section on [[Mocking|]] for more information on that approach.

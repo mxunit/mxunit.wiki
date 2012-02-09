@@ -1,0 +1,45 @@
+{toc}
+
+General Idea is to separate product installation and configuration from usage. We may also want to determine how content is used for this wiki vs. a blog ... both are pertinent and related ... maybe a feed page?
+
+* Get Started
+** Download
+** Install
+** Test
+
+* Testing Basics
+** First TestCase
+** _Anatomy of a TestCase_ (to do)
+** Creating TestSuites
+** Built-in Assertions
+** Recommended Practices
+** etc.
+
+
+* Eclipse Plugin
+** Configuration Options
+** Keyboard shortcuts
+** Tips and Tricks
+** etc.
+
+
+* Testing Kung Fu
+** Data driven tests
+** Mocking
+** Test Automation
+*** MXUnit Ant Task
+*** Simple Test Automation
+*** Hudson Integration (basics w/blog post refs?)
+** Test Patterns
+
+* Examples
+** Find a bug
+** Adding new functionality
+** Are these better suited for blog posts or maybe just teasers?
+
+* Developer Info
+** Testing MXUnit
+** Building
+
+* API
+

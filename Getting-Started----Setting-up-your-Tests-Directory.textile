@@ -1,0 +1,59 @@
+{html}
+<h2>Setting up your environment</h2>
+
+<p>
+	So you've downloaded mxunit. Now What? How do you set up your own project? Where do you put your tests?
+</p>
+
+<p>Everyone hates to hear this, but there's no one right answer. However, we're not gonna leave you hangin' with that lame answer. Here's what we've done (and still do):</p>
+
+<p>
+
+<ul>
+
+	<li>put your tests in a directory named "tests" parallel to your components</li>
+		<ul>
+			<b>pros:</b>
+			<li>in the same place so they're easy to find</li>
+			<li>separated so you have no danger of accidentally running a "real" component as a test case </li>
+			<b>cons:</b>
+			<li>if it matters to you, you probably don't want to deploy your tests to prod, so you'd need to filter them out somehow (ANT!)</li>
+		</ul>
+				
+	<li>put your tests in a directory named "tests" underneath your components directory</li>
+		<ul>
+			<b>pros</b>
+			<li>same as above</li>
+			<b>cons</b>
+			<li>same as above</li>
+			
+		</ul>
+	<li>put your tests in a directory named "tests" outside your project</li>
+		<ul>
+			<b>pros</b>
+			<li>centralize all your tests in one place</li>
+			<li>forces you to find problems where your tests rely on data they shouldn't be able to see (session info, etc)</li>
+			<b>cons</b>
+			<li>potentially not as intuitive to find tests for a project when getting started initially</li>
+			<li>makes it harder to access application-specific data (that might be a good thing though)</li>
+			
+		</ul>
+	<li>put your tests in the same directory as your components</li>
+		<ul>
+			<b>pros</b>
+			<li>extremely easy to see your tests and components together</li>
+			<b>cons</b>
+			<li>you probably don't want to deploy tests to production so you'd need to use ANT or some other tool to pull those files out during deployments</li>
+			
+			
+		</ul>
+
+
+</ul>
+
+
+
+
+
+</p>
+{html}

@@ -1,0 +1,52 @@
+*If your mocked object returns an MXUnit MightyMock object rather than what you intended, this is likely due to an incorrect parameter in the definition.*
+
+For example, if you mock an object like this:
+
+```
+
+  myMock = mock("foo");
+  myMock.bar("{string}").returns(true);
+
+```
+
+And it's subsequently invoked like this:
+
+
+```
+
+  some_bool = myMock.bar(2);
+  assert(some_bool);
+
+```
+
+This will fail because myMock.foo(...) is expecting a string, which the integer 2 is not. What's happening is that when you call myMock.bar(2), MXUnit thinks you're defining a new mock rather than executing it.
+----
+_Named vs. Ordered Parameters_
+
+*The definition of parameters in a mock must match how it's invoked.&nbsp;* MXUnit's MIghtyMock does not (yet) support both forms of parameters concurrently.
+
+For example, if in your CUT, a component to be mocked is invoked like this:
+
+```
+//Component under test
+
+theCollaborator = createObject('component', 'com.foo.Bar');
+
+function doSomething(){
+  ...
+   theCollaborator.someService( param1='xyz', param2=123 );
+  ..
+}
+```
+Then, your mock also needs to use the same parameter invocation method:
+```
+ //TestCase
+
+function testSomething(){
+  myMockedObect = mock('com.foo.Bar');
+  myMockedObject.someService( param1='xyz', param2=123 ).returns();
+}
+```
+If the component to be mocked doesn't use named parameters as illustrated above, you must also not used named parameters.
+
+----

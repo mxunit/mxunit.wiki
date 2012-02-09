@@ -1,0 +1,8 @@
+{search-form:autoSubmit=true}
+  {search-input:type=text|match=query|value=MXUnit+Documentation}
+  {search-submit:Search}
+{search-form}
+
+{search-results}
+
+

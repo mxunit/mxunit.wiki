@@ -1,0 +1,1 @@
+I presented MongoDB for CFML Developers at RIAUnleashed in November, 2010. Here's the deck: http://slidesix.com/view/MongoDB-at-RIAUnleashed

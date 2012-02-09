@@ -1,0 +1,4 @@
+{rss:url=http://blog.mxunit.org/feeds/posts/default?alt=rss|showTitlesOnly=true}
+{rss:url=http://pipes.yahoo.com/pipes/pipe.run?_id=53f87e0fe94b0cf2c37b5ed07a09d369&_render=rss|showTitlesOnly=true}
+
+

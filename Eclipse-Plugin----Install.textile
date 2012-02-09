@@ -1,0 +1,64 @@
+h2. *Installing the MXUnit Eclipse Plugin*
+
+*Update Site URL:* http://mxunit.org/update
+
+
+h3. Detailed Instructions
+
+Doesn't get much easier\! Install, Configure, Run ...
+
+*Installation*
+
+1. Make sure the [[MXUnit Framework|http://mxunit.org/doc/index.cfm?doc=installframework]] is installed.
+
+2. Get [[Eclipse|http://www.eclipse.org/]] if you haven't already
+
+3. In Eclipse, go to Help > Software Updates > Find and Install !assets/plugin-install-1.png!
+
+4. Select the "Search for new features" radio button. Click Next !assets/plugin-install-2.png!
+
+5. Click the "New Remote Site" button.
+
+ !assets/plugin-install-3.png!
+
+6. Add the url [[http://mxunit.org/update] to the URL field. Give it any Name; e.g, MXUnit Plugin. Click OK.
+
+
+ !assets/plugin-install-4.png!
+
+7. Select All features to be installed. Click Next.
+
+
+ !assets/plugin-install-5.png!
+
+8. Accept License Agreement. Click Next.
+
+
+ !assets/plugin-install-6.png!
+
+9. Click Finish on the Install Dialogue.
+
+
+ !assets/plugin-install-7.png!
+
+10. The plugin will download ...
+
+
+ !assets/plugin-install-8.png!
+
+11. Click Install All.
+
+
+ !assets/plugin-install-9.png!
+
+12. Allow the plugin to install ...
+
+
+ !assets/plugin-install-10.png!
+
+13. Click Yes when prompted to restart Eclipse ...
+
+
+ !assets/plugin-install-11.png!
+
+\[Next - [Configure and Test the Plugin|Configure and Test the Plugin]]\]

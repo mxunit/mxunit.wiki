@@ -1,0 +1,17 @@
+These shortcuts will work when the MXUnit View is _in focus_. You put a view in focus by clicking somewhere in the view.
+
+*Note:* If an action can be executed with multiple keyboard shortcuts, they're separated by a semicolon
+|| Icon || Action || Shortcut ||
+| !assets/help.png! | Help | F1 |
+| !assets/findtests.png! | Find Tests | CTRL-F |
+| !assets/refresh.png! | Reload Tests | F5 |
+| !assets/runtests.png! | Run selected Tests | Enter; r |
+| !assets/runfailures.png! | Run failures | CTRL-Enter; CTRL-R |
+| !assets/expandcollapse.png! | Expand/Collapse tests | = |
+| | Select All Tests in Tree | CTRL-A |
+| !assets/mxunit_toggleErrorFailIcon.png!\\ | Show errors/failures only \\ | f \\ |
+| !assets/mxunit_history.png!\\ | Select previously run test \\ | 1 through 9; the last 9 tests can be loaded from the history dropdown by hitting  its corresponding number on the keyboard |
+| *Test(s) selected in test tree* |
+| !assets/internalbrowser.png! | View test output in browser | b; F8 |
+| *File selected in the "Trace" table* |
+| !assets/fail_circle.png! | Open file at error line | Enter; double-click |

@@ -1,0 +1,1 @@
+Placeholder intended to describe ways to install and configure MXUnit when not installed directly under the web root. This could also address issues such as custom Ant and HTTP runners and RemoteFacades for the Eclipse plugin. Lastly, this could also present ideas for configuring and running MXUnit with various frameworks.

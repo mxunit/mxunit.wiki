@@ -1,0 +1,21 @@
+{toc}
+
+h1. Who?
+
+Marc
+
+h1. What?
+
+Dude
+
+h1. Say Hi
+
+```
+<cfcomponent>
+
+	<cffunction name="hi">
+		<cfreturn "hi">
+	</cffunction>
+
+</cfcomponent>
+```

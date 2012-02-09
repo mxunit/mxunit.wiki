@@ -1,0 +1,16 @@
+{section}
+{column:width=45%}
+
+h6. Navigate space
+{pagetreesearch}
+{pagetree:startDepth=2}
+{column}
+{column:width=5%}
+
+
+{column}
+{column:width=50%}
+
+{recently-updated-dashboard}
+{column}
+{section}

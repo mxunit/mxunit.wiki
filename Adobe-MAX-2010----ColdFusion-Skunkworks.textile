@@ -1,0 +1,8 @@
+I was honored to present with Joe Rinehart at Adobe MAX 2010. Our hour-long tag-team was an ode to exploration, learning, discovery, and play.
+
+
+[[Presentation|^ColdFusion Skunkworks_Rinehart_Esher.pdf]] (pdf)
+
+[[Marc's Code|^myphotosearch.zip]] (zip)
+
+When Joe's code is online, we'll update this page

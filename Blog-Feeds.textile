@@ -1,0 +1,1 @@
+{rss:url=http://blog.mxunit.org/feeds/posts/default?alt=rss|max=30}

@@ -1,0 +1,192 @@
+
+h3. A Test Adapter Pattern for DAO Testing
+Special thanks to [[Brian Rinaldi|http://www.remotesynthesis.com/]] for the nested transaction corrections!
+
+Writing unit tests for Data Access Objects (DAOs), and other database related logic, presents unique challenges for developers. And because varying vendor specific database implementations, there are at least as many ways to address this problem as there are database implementations. We hope, too, that in addition to this concept, we will provide several other possible solutions. If you have any comments, suggestions, or ideas on how to address this or other unit test issue, please post your thoughts at http://groups.google.com/group/mxunit.
+
+Here, we present one method that leverages ColdFusion's <cftransaction ...> and some basic design and refactoring principles that will allow you to create unit tests that can be run through many database management systems that support transaction handling.
+
+This pattern is based on Gerard Meszaros' (http://xunitpatterns.com/) Humble Transaction Controller pattern. His book, xUnit Test Patterns, should be on every developer's book shelf!
+
+The goal is to have a way to execute code that utilizes database logic (inserts, updates, deletes, etc.), test the results of the code, and set the state of the database back to a known state. Leveraging transactions is one way to achieve this. The process is to execute code and after assertions, roll back any transactions. Sounds simple ... it is and it isn't. ColdFusion is limited with transaction handling - you cannot have nested transactions and you need to use the <cftransaction ...> tag.
+
+Consider the following typical insert method from a DAO. The method attempts to insert a record into two tables. If something goes wrong the transaction is rolled back and nothing (in theory) is written to the database :
+
+
+```
+<cffunction name="create" access="public">
+  <cftransaction>
+    <cftry>
+    <cftransaction action="begin">
+
+    <cfquery name="q" datasource="myds">
+     insert into mytable
+      (foo,bar)
+       values
+      ('foo','bar')
+    </cfquery>
+
+    <cfquery name="q2" datasource="myds">
+     insert into myOthertable
+      (otherFoo,otherBar)
+       values
+      ('otherFoo','otherBar')
+    </cfquery>
+
+   <cftransaction action="commit">
+   <cfcatch type="any">
+     <cftransaction action="rollback">
+   </cfcatch>
+   </cftry>
+  </cftransaction>
+</cffunction>
+```
+
+One way to test this would be to exercise the method in a testCreate() case, and then in tearDown() do a delete of the rows that were just inserted. There are a lot of issues with this approach: What if the delete fails? Also, the delete code could be more complex than the insert code. If you are performing updates, then you have to set the state of the db back to where it was by doing additional updates in tearDown() using the previous state's data. As you can see, the smell of this permeates ...
+
+Another approach would be to put a Test Hook MEZ into the DAO method that would flag component under test (CUT) to behave differently when executed by a test client. In this case, you could pass in an argument that would roll back the transaction. Meszaros suggests that this should be done as a last resort. Once you begin to change the behavior of an operation in order to support your tests, this indicates that some other method of testing should be considered.
+
+Show me the money, already!
+Let's refactor the above example and write a test for it. Johnny TDD says, "Gee, fella. Aint ya supposed to write that test first?". Why, yes! So, before refactoring, let's quickly explain the Test Adapter Pattern recipe.
+
+   1. Write the test first ... :-)
+   2. Extend the DAO component under test to DAOTestAdapter, or similar
+   3. Refactor our DAO component: extract^FOWL^ the database logic to a package access method with no transaction handling
+   4. Code this packageaccessed method within the transaction block of the public DAO method
+   5. Create a method in DAOTestAdapter that overrides the DAO method under test and calls the pacckage access method, but rolls back the transaction no matter what
+   6. Run the test. The expected behavior is that data is inserted into the db, and the method returns true
+
+*1. Write the test first ...*
+
+``` 
+
+<cffunction name="testCreateAdapter" access="public">
+ <cfscript>
+   adapter = createObject("component","DAOTestAdapter");
+   val = adapter.create();
+   assertTrue(val,"Should return true on insert success.");
+ </cfscript>
+</cffunction>
+
+```
+
+*2. Extend the DAO component under test to DAOTestAdapter*
+
+```
+<cfcomponent name="DAOTestAdapter" extends="DAO">
+ ...
+</cfcomponent>
+```
+
+*3. Refactor our DAO component: extractFOWL the database logic to a package method*
+
+```
+<cfcomponent name="DAO">
+  <cffunction name="_create" access="package">
+    <cfquery name="q" datasource="myds">
+     insert into mytable
+      (foo,bar)
+       values
+      ('foo','bar')
+    </cfquery>
+
+    <cfquery name="q2" datasource="myds">
+     insert into myOthertable
+      (otherFoo,otherBar)
+       values
+      ('otherFoo','otherBar')
+    </cfquery>
+  </cffunction>
+</cfcomponent>
+```
+
+*4. Code this package method within the transaction block of the public DAO method*
+
+``` 
+<cfcomponent name="DAO">
+  <cffunction name="create" access="public" returntype="boolean">
+  <cftransaction action="begin">
+    <cftry>
+      <cfset  _create() />
+      <cftransaction action="commit">
+      <cfreturn true />
+    <cfcatch type="any">
+      <cftransaction action="rollback">
+      <cfreturn false />
+    </cfcatch>
+  </cftry>
+  </cftransaction>
+</cffunction>
+</cfcomponent>
+```
+
+*5. Create a method in DAOTestAdapter that overrides the DAO method under test and calls the package method, but rolls back the transaction no matter what:*
+
+```
+<cfcomponent name="DAOTestAdapter" extends="DAO">
+ <cffunction name="create" access="public" returntype="boolean">
+  <cftransaction action="begin">
+    <cftry>
+      <cfset  _create() />
+      <cftransaction action="rollback">
+      <cfreturn true />
+     <cfcatch type="any">
+      <cfrethrow />
+     </cfcatch>
+   </cftry>
+  </cftransaction>
+</cffunction>
+</cfcomponent>
+```
+
+*6. Run the test ...*
+
+```
+<cffunction name="testCreateAdapter" access="public">
+ <cfscript>
+   adapter = createObject("component","DAOTestAdapter");
+   val = adapter.create();
+   assertTrue(val,"Should return true on insert success.");
+ </cfscript>
+</cffunction>
+```
+
+h4. Variations
+
+*Variation #1*: A little less OO in nature, you could also us the MXUnit built-in function makePublic(...) in your test to access the private DAO method and wrap that in a transaction. This has the benefit of fewer files, but the amount of code is roughly the same. This might also make your tests a little harder to read.
+view plaincopy to clipboardprint?
+
+ ```
+<cffunction name="test_Create" access="public">
+  <cfset dao = createObject("component","DAO")>
+  <cftransaction>
+    <cftry>
+    <cftransaction action="begin">
+    <cfset publicObj = makePublic(dao,"_create")>
+    <cfset  val = publicObj._create() />
+     <cfset assertTrue(val,"should return true")>
+    <cftransaction action="ROLLBACK">
+    <cfreturn true />
+   <cfcatch type="any">
+     <cftransaction action="ROLLBACK">
+     <cfreturn false />
+   </cfcatch>
+   </cftry>
+  </cftransaction>
+</cffunction>
+</cfcomponent>
+</cffunction>
+```
+
+*Variation #2*: If appropriate, you may move your transaction handling to the database. This can be done by using stored procedures to implement your database writes and inside those stored procedures, you use your database management system's transaction handling capabilities. Then in your ColdFusion test code, you execute the transaction and intentionally cause a failure, which will instruct the database to roll back the pending transaction. The failure may be injected by using the cftransaction tag or by ...?
+Test Adapter Limitations
+
+    * This method depends upon transaction support in your database.
+    * If your updates affect tables that have IDENTITY or AUTNUMBER columns, those may continue to increment regardless of the transaction rolling back.
+
+h4. Summary
+The primary concept here is to delegate a rollback of any transaction within the test.
+
+# MEZ - Meszaros, Gerard; xUnit Test Patterns
+# LISK - http://en.wikipedia.org/wiki/Liskov_substitution_principle
+# FOWL - http://martinfowler.com/

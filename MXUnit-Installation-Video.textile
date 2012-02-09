@@ -1,0 +1,15 @@
+{html}
+<center>
+
+	<!-- the comment and script is used to workaround the KB912945 patch -->
+	<!--[[if gte IE 6]> <comment id="to_be_rewritten"> <![endif|]]-->
+	<OBJECT classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0" WIDTH="718" HEIGHT="541" id="movie">
+	<PARAM NAME=movie VALUE="mxunit-install3.swf"> 
+	<PARAM NAME=quality VALUE=high>
+	<PARAM NAME=bgcolor VALUE=#FFFFFF>
+	<EMBED src="http://mxunit.s3.amazonaws.com/video/mxunit-install3.swf" quality=high bgcolor=#FFFFFF WIDTH="718" HEIGHT="541" NAME="movie" ALIGN="" TYPE="application/x-shockwave-flash" PLUGINSPAGE="http://www.macromedia.com/go/getflashplayer"></EMBED>
+	</OBJECT>
+	</comment><script language="Javascript" src="ieupdate.js"></script>
+
+</center> 
+{html}

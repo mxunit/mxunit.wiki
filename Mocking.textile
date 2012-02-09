@@ -1,0 +1,89 @@
+h3. Mocking
+
+If your dependency does not return any data, but rather _does_ something (returns void), you will want to verify that it was called, but maybe you don't want to incur side-effects, such as emails or logging:
+
+```
+<cfcomponent hint="Example Component To Mock" output="false">
+    
+    <cffunction name="myMethod">
+        <cfargument name="foo" />
+        <cfset myOtherComponent.writeToLog('Hello.') />
+        <!--- do a bunch of other stuff ... --->
+        <cfset myOtherComponent.writeToLog('Good bye.') />
+   </cffunction>
+
+   <cffunction name="setMyOtherComponent">
+     <cfargument name='aCollaborator' type='MyOtherComponent' />
+      ...
+   </cffunction>
+
+</cfcomponent>
+```
+
+Using the MXUnit mocking facility, you can mock MyOtherComponent like this:
+
+```
+<cfcomponent extends="mxunit.framework.TestCase" output="false">
+    
+    <cffunction name="testMyComponent">
+    
+    	<!--- Our component under test (CUT) --->
+    	<cfset myComponent = createObject('component','MyComponent') />
+    
+    	<!--- Create the mock --->
+    	<cfset mockOtherComponent = mock() />
+    
+    	<!--- Define Behavior --->
+    	<cfset mockOtherComponent.writeToLog('Hello.') />
+    	<cfset mockOtherComponent.writeToLog('Good Bye.') />
+
+    	<!--- Inject the mock into CUT --->
+    	<cfset myComponent.setMyOtherComponent(mockOtherComponent) />
+    
+    	<!--- Exercise MyComponent --->
+    	<cfset actual = myComponent.myMethod('foo') />
+   
+    	<!--- Verify --->
+    	<cfset mockOtherComponent.verify().writeToLog('Hello.') />
+    	<cfset mockOtherComponent.verify().writeToLog('Good Bye.') />
+   </cffunction>
+   
+</cfcomponent>
+```
+
+For more information on verification methods, see the [[Verification] section.
+
+If you are not overly concerned with the literal details of the method calls, you could simplify this with _argument patterns_:
+
+```
+<cfcomponent extends="mxunit.framework.TestCase" output="false">
+    
+    <cffunction name="testMyComponent">
+    
+    	<!--- Our component under test (CUT) --->
+    	<cfset myComponent = createObject('component','MyComponent') />
+    
+    	<!--- Create the mock --->
+    	<cfset mockOtherComponent = mock('MyOtherComponent') />
+    
+    	<!--- Define Behavior --->
+    	<cfset mockOtherComponent.writeToLog('{string}').returns() />
+
+    	<!--- Inject the mock into CUT --->
+    	<cfset myComponent.setMyOtherComponent(mockOtherComponent) />
+    
+    	<!--- Exercise MyComponent --->
+    	<cfset actual = myComponent.myMethod('foo') />
+   
+    	<!--- Verify --->
+    	<cfset mockOtherComponent.verifyTimes(2).writeToLog('{string}') />
+   </cffunction>
+   
+</cfcomponent>
+```
+
+In the above example, we use the keyword, \{string\}, instead of literal arguments.
+
+What happens under the hood is that when the method is called by the component that is passing in any _single string argument_ as a parameter, the defined mock behavior is invoked.
+
+Argument patterns support all common CFML data types. The intent is that it's identical to the typeattribute of CFARGUMENT : \{numeric\} , \{any\} , \{query\} , \{struct\} , \{array\} , etc.  See the [Argument Matching|]] section for more detail.

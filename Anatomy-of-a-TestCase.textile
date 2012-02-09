@@ -1,0 +1,70 @@
+* The file is a component (a .cfc file)
+* The filename either starts or ends with "Test"
+* The component extends @mxunit.framework.TestCase@ or extends a component that eventually extends @mxunit.framework.TestCase@
+* The TestCase can contain @setUp()@ and @tearDown()@ functions that will run prior to and after each and every test
+* (MXUnit 2.0) The TestCase can contain @beforeTests()@ and @afterTests()@ functions that will be run _once_ before and _once_ after all tests
+* The TestCase can contain any number of public methods. Those public methods are considered tests regardless of their name, and MXUnit will run them as tests. Failures will be recorded as failures; errors as errors; and successes as successes
+* Inside of your tests, you make assertions on the results of functions that you call on your component under test
+* Any private methods are not considered tests and will not be run by MXUnit
+* To very quickly get started, you can run the test by loading it in the browser and suffixing it with "?method=runTestRemote", like so:
+** http://localhost/myapp/tests/MyTest.cfc?method=runTestRemote
+* All the other ways of running tests, including in the Eclipse plugin, in a DirectoryTestSuite, or with ANT, are covered elsewhere in the docs
+
+*Study this TestCase skeleton to learn more*
+
+
+```ColdFusion
+<cfcomponent extends="mxunit.framework.TestCase">
+
+	<!--- this will run before every single test in this test case --->
+	<cffunction name="setUp" returntype="void" access="public" hint="put things here that you want to run before each test">
+		<cfset obj = createObject("component","ObjectUnderTest")>
+
+	</cffunction>
+
+	<!--- this will run after every single test in this test case --->
+	<cffunction name="tearDown" returntype="void" access="public" hint="put things here that you want to run after each test">
+
+	</cffunction>
+
+        <!--- this will run once after initialization and before setUp() --->
+	<cffunction name="beforeTests" returntype="void" access="public" hint="put things here that you want to run before all tests">
+		<cfset obj = createObject("component","ObjectUnderTest")>
+
+	</cffunction>
+
+	<!--- this will run once after all tests have been run --->
+	<cffunction name="afterTests" returntype="void" access="public" hint="put things here that you want to run after all tests">
+
+	</cffunction>
+
+	<!--- your test. Name it whatever you like... make it descriptive. --->
+	<cffunction name="xxx_should_xxxx_When_xxx" returntype="void" access="public">
+		<!--- exercise your component under test --->
+		<cfset var result = obj.doSomething()>
+
+		<!--- if you want to "see" your data -- including complex variables, you can pass them to debug() and they will be available to you either in the HTML output or in the Eclipse plugin via rightclick- "Open TestCase results in browser" --->
+		<cfset debug(result)>
+
+		<!--- make some assertion based on the result of exercising the component --->
+		<cfset assertEquals("SomeExpectedValue",result,"result should've been 'SomeExpectedValue' but was #result#")>
+
+	</cffunction>
+
+	<cffunction name="xxx_should_yyy_when_zzz" returntype="void">
+    	<cfset var XX = "">
+    	<cfset fail("xxx_should_yyy_when_zzz not yet implemented")>
+
+
+    </cffunction>
+
+
+
+	<!--- this won't get run b/c it's private --->
+	<cffunction name="somePrivateFunction" access="private">
+		<cfset marc.getBankAccount().add("5 meeeeelion dollars")>
+	</cffunction>
+
+</cfcomponent>
+
+```
