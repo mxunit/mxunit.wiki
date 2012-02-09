@@ -1,4 +1,7 @@
 h4. After [[installing MXUnit|Install MXUnit]] , move on to [[Testing Basics|Testing Basics]].
 
 \\
-{pagetree:root=Getting Started}
+[[Features & Engine Support Info]]
+[[Installation Requirements]]
+[[Install MXUnit]]
+[[MXUnit Install Screencast]]
