@@ -1,11 +1,7 @@
-This is a test sidebar
-
-h1 Level 1 heading
-
-h2 level 2 head
-
-h3 level 3 head
-
-h4 level 4 head
-
-Here is another paragraph
+* [[Release Notes]]
+* [[Getting Started]]
+* [[Testing Basics]]
+[[Installing The Eclipse Plugin|Install-the-Eclipse-Plugin]]
+[[Download MXUnit|https://github.com/downloads/mxunit/mxunit/mxunit-2.1.0.zip]]
+[[The MXUnit Blog|http://blog.mxunit.org]]
+[[MXUnit 2.0 API|http://mxunit.s3.amazonaws.com/api/index.html]]
