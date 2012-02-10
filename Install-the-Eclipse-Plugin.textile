@@ -1,14 +1,14 @@
 h2. Update Site URLs
 
 
-*Eclipse Update Site URL for Eclipse 3.4 and later:* [[http://mxunit.org/update]
+*Eclipse Update Site URL for Eclipse 3.4 and later:* [[http://mxunit.org/update]]
 
-*Eclipse Update site for Eclipse 3.3 and earlier:* [http://mxunit.org/update33|http://mxunit.org/update33]]
+*Eclipse Update site for Eclipse 3.3 and earlier:* [[http://mxunit.org/update33|http://mxunit.org/update33]]
 
 
 h2. Detailed Instructions
 
-Doesn't get much easier\! Install, Configure, Run ...
+Doesn't get much easier! Install, Configure, Run ...
 
 # Make sure the [[MXUnit Framework|Install MXUnit]] is installed.
 # Get [[Eclipse|http://www.eclipse.org/]] if you haven't already
@@ -18,7 +18,7 @@ Doesn't get much easier\! Install, Configure, Run ...
 !assets/plugin-install-2.png!
 # Click the @New Remote Site@ button.
 !assets/plugin-install-3.png!
-# Add the url [[http://mxunit.org/update] to the URL field. Give it any Name; e.g, MXUnit Plugin. Click OK.
+# Add the url [[http://mxunit.org/update]] to the URL field. Give it any Name; e.g, MXUnit Plugin. Click OK.
 !assets/plugin-install-4.png!
 # Select All features to be installed. Click Next.
 !assets/plugin-install-5.png!
@@ -35,4 +35,4 @@ Doesn't get much easier\! Install, Configure, Run ...
 # Click Yes when prompted to restart Eclipse ...
 !assets/plugin-install-11.png!
 
-*Next -* *[Configure and Test the Plugin|Configure and Test the Plugin]]*
+*Next -* *[[Configure and Test the Plugin|Configure and Test the Plugin]]*
