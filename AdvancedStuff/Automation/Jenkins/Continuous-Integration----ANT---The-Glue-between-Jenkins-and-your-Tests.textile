@@ -1,7 +1,5 @@
-{section}
-{column:width=60%}
-
 {toc:maxLevel=5}
+
 h1. Why ANT?
 
 
@@ -91,27 +89,11 @@ h2. Run the "runtests" target
 
 Assuming your paths are correct, you have brought the mxunit-ant.jar into your app's "lib" directory, and you have some tests living in your test location, now's the time to run them from ANT.
 # In the ANT view, run the "runtests" target
-# Look at the console view for outputYou will see a log of what the ANT task is doing as it communicates with ColdFusion. When finished, you'll see the results of your test run. Here's an example: !assets/ant_runtests.PNG!
+# Look at the console view for output. You will see a log of what the ANT task is doing as it communicates with ColdFusion. When finished, you'll see the results of your test run. Here's an example: !assets/ant_runtests.PNG!
 
 
 h1. Next Steps
 
 Now that you have ANT running your tests, you're ready to hook this into the Jenkins CI server
 
-
-
-
-{column}
-{column:width=5%}
-
-
-
-
-
-{column}
-{column:width=35%}
-
-h6. Navigate space
-{pagetree:searchBox=true|expandCollapseAll=true|startDepth=1}
-{column}
-{section}
+Next up: [[Continuous Integration Running tests with Jenkins|Continuous-Integration----Running-tests-with-Jenkins]] 
