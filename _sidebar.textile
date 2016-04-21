@@ -3,6 +3,7 @@
 * [[Testing Basics]]
 * [[Using The Eclipse Plugin]]
 * [[Advanced Stuff]]
+* [[Test Decorators]]
 * [[API Reference]]
 * [[About]]
 * [[Other ColdFusion Stuff]]
