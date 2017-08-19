@@ -8,7 +8,7 @@ Using the eclipse plugin is documented elsewhere very thoroughly. In addition, t
 
 In a nutshell, in the plugin, browse to any test (hit CTRL-F to search for tests). The test and its test methods will load. Select any combination of methods and hit Enter. Voila... method-level tests.
 
-{note}If your tests, or the components under test, access Application or Session variables or use CF ORM, you will need a custom RemoteFacade.cfc (easy). In the Plugin, click the Green Question Mark, then click the "Talking to ColdFusion" link.{note}
+bq. If your tests, or the components under test, access Application or Session variables or use CF ORM, you will need a custom RemoteFacade.cfc (easy). In the Plugin, click the Green Question Mark, then click the "Talking to ColdFusion" link.
 
 
 !http://mxunit.s3.amazonaws.com/images/mx_screenshots/EclipseRunnerSingleMethod.png!
