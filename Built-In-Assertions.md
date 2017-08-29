@@ -111,7 +111,7 @@ Note that arrays in Adobe ColdFusion are passed by value, so, this will always p
     	<cfset assertNotSame(obj,obj.newInstance(), "These should not be the same thang since newInstance should return a new instance from the factory")>
     </cffunction>
 
-h1. MXUnit Assertion Extensions
+# MXUnit Assertion Extensions
 
 These are extensions to the base set of assertions and are specific to ColdFusion.Note, that these are quite simple, can be easily implemented using the base assertions above, but are provided for convenience.
 
