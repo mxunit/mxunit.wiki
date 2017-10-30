@@ -5,12 +5,11 @@ With MXUnit, testing private methods is easy.
 Imagine a component named Something.cfc. It has a method named somePrivate:
 
 ```
-
 	 	<cffunction name="somePrivate" access="private">
 	 		<cfargument name="someArg" required="false" default="blah">
 	 		<cfreturn someArg>
 	 	</cffunction>
-	```
+```
 
 You can't test this method directly. You can only test it indirectly through the component's public API. A lot of times, that's entirely appropriate. But sometimes, maybe that function is particularly nasty or granular and you'd just feel better if you could test it directly.
 
