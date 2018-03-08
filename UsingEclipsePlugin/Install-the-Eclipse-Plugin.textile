@@ -18,7 +18,7 @@ Doesn't get much easier! Install, Configure, Run ...
 !assets/plugin-install-2.png!
 # Click the @New Remote Site@ button.
 !assets/plugin-install-3.png!
-# Add the url [[http://mxunit.org/update]] to the URL field. Give it any Name; e.g, MXUnit Plugin. Click OK.
+# Add the url [[http://cfeclipse.org/mxunit/update]] to the URL field. Give it any Name; e.g, MXUnit Plugin. Click OK.
 !assets/plugin-install-4.png!
 # Select All features to be installed. Click Next.
 !assets/plugin-install-5.png!
