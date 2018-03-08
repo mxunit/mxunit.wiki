@@ -1,10 +1,12 @@
 h2. Update Site URLs
 
-
 *Eclipse Update Site URL for Eclipse 3.4 and later:* [[http://mxunit.org/update]]
 
 *Eclipse Update site for Eclipse 3.3 and earlier:* [[http://mxunit.org/update33|http://mxunit.org/update33]]
 
+h3. Fallback URLs
+
+*Eclipse Update Site URL for Eclipse 3.4 and later:* [[http://cfeclipse.org/mxunit/update]]
 
 h2. Detailed Instructions
 
