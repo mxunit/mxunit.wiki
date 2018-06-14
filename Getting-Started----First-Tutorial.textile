@@ -12,11 +12,12 @@ Following Kent Beck's Test Driven Development (TDD) we will follow this simple m
 # Write the component
 # Watch the test pass
 
-*1.Write the test* *{_}first{_}*.
+*1.Write the test _first_.*
 
 Type the following code into a new file called MyComponentTest.cfc and save it to /mxunit/doc/tutorial/mytests
 
-```<cfcomponent displayname="MyComponentTest"  extends="mxunit.framework.TestCase">
+```
+<cfcomponent displayname="MyComponentTest"  extends="mxunit.framework.TestCase">
   <cffunction name="testAdd" access="public" returntype="void">
   <cfscript>
     mycomponent = createObject("component","MyComponent");
@@ -26,8 +27,8 @@ Type the following code into a new file called MyComponentTest.cfc and save it t
    </cfscript>
    </cffunction>
 </cfcomponent>
-
-```{*}2. Watch the test fail.*
+```
+*2. Watch the test fail.*
 
 [http://localhost:8500/mxunit/doc/tutorial/mytests/MyComponentTest.cfc?method=runTestRemote|http://localhost:8500/mxunit/doc/tutorial/mytests/MyComponentTest.cfc?method=runTestRemote]]
 Change the server name and port as needed.
@@ -41,15 +42,16 @@ Believe it or not, this is good\! This error is exactly what we expect. This tel
 
 Type the following code into a new file called MyComponent.cfc and save it to /mxunit/doc/tutorial/mytests
 
-```<cfcomponent displayname="MyComponent" >
+```
+<cfcomponent displayname="MyComponent" >
   <cffunction name="add" access="public" returntype="numeric">
     <cfargument name="num1" type="numeric" />
     <cfargument name="num2" type="numeric" />
     <cfreturn num1+num2>
   </cffunction>
 </cfcomponent>
-
-```{*}4. Watch the test pass.*
+```
+*4. Watch the test pass.*
 
 [[http://localhost:8500/mxunit/doc/tutorial/mytests/MyComponentTest.cfc?method=runTestRemote|http://localhost:8500/mxunit/doc/tutorial/mytests/MyComponentTest.cfc?method=runTestRemote]]
 You should see this:
