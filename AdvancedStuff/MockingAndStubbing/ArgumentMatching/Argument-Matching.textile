@@ -11,8 +11,6 @@ Explicit literals:
 
 <cfset mock.setHeader('X-Value','Cheese').returns() />
 ```
-...
-
 Using argument matching, you can mock the above like so:
 ```
 <cfset mock.myCollaborator.setHeader('{string}','{string}').returns() />
