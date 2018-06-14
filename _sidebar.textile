@@ -1,3 +1,4 @@
+* [[Home]]
 * [[Release Notes]]
 * [[Getting Started]]
 * [[Testing Basics]]
@@ -5,6 +6,5 @@
 * [[Advanced Stuff]]
 * [[Test Decorators]]
 * [[API Reference]]
-* [[About]]
 * [[Other ColdFusion Stuff]]
 * [[Recommended Reading on Testing]]
