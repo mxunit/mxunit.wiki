@@ -1,6 +1,6 @@
 Here are some references that Los Hombres have found useful (Forgive the blatant monetization. All funds will be funneled back into MXUnit):
 
-## Introduction to Software Testing: Ammann Offutt
+## Introduction to Software Testing: Paul Ammann & Jeff Offutt
 
 [[Introduction to Software Testing|http://rcm.amazon.com/e/cm?t=mx06-20&o=1&p=8&l=as1&asins=0521880386&fc10321146530=000000&IS2=1&lt1=_blank&m=amazon&lc1=0000FF&bc1=000000&bg1=FFFFFF&f=ifr]]
 
