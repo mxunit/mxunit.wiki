@@ -1,6 +1,3 @@
-h2.
-
-
 h2. *Getting Started with TestSuites*
 
 A TestSuite is a collection of tests that logically fit together.
