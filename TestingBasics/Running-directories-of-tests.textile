@@ -43,6 +43,6 @@ Once this is exectuted you can easily output the results to the screen:
 ```
 
 
-Copy the above to a file called /mxunit/doc/tutorial/directoryRunner.cfm and   run it: [http://localhost:8500/mxunit/doc/tutorial/directoryRunner.cfm|http://localhost:8500/mxunit/doc/tutorial/directoryRunner.cfm]] You should see this:
+Copy the above to a file called /mxunit/doc/tutorial/directoryRunner.cfm and   run it: [[http://localhost:8500/mxunit/doc/tutorial/directoryRunner.cfm|http://localhost:8500/mxunit/doc/tutorial/directoryRunner.cfm]] You should see this:
 
 !assets/dir-runner-1.png!
