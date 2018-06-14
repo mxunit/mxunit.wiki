@@ -223,4 +223,4 @@ Determines if obj is a valid ColdFusion structure.
     </cffunction>
 
 ----
-Need more? [Build your own ...|Custom Assertions]]
+Need more? [[Build your own ...|Custom Assertions]]
