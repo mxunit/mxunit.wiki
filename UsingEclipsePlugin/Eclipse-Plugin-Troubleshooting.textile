@@ -1,4 +1,4 @@
-{toc}In general, problems with the plugin come in these varieties:
+In general, problems with the plugin come in these varieties:
 * The plugin can't figure out the correct "cfc path" for a file
 * The plugin can't communicate with the RemoteFacade URL
 * My tests load but either never finish or throw inexplicable errors with no stack trace
@@ -8,7 +8,8 @@ h2. CFC Path
 If you've read the Help documentation in the plugin and you still can't figure out how to get the plugin to correctly derive the CFC path for your components, then please follow these steps:
 # Close Eclipse
 # Open eclipse.ini in the eclipse install directory, and add "-debug" on a separate line, toward the top of the file. For example, it might look like this:
-# ```-startup
+```
+-startup
 plugins/org.eclipse.equinox.launcher_1.0.200.v20090520.jar
 --launcher.library
 plugins/org.eclipse.equinox.launcher.win32.win32.x86_1.0.200.v20090519
@@ -24,15 +25,16 @@ org.eclipse.platform
 -vmargs
 -Dosgi.requiredJavaVersion=1.5
 -Xms40m
--Xmx512m```
-# (Note the \-debug on a line by itself)
+-Xmx512m
+```
+# (Note the -debug on a line by itself)
 # Start Eclipse
 # Try running your test. This will now put a bunch of stuff into Eclipse's error log view
-# Open the Error Log View (window \-\- show view \-\- general \-\- Error Log)
+# Open the Error Log View (window -- show view -- general -- Error Log)
 # You'll see a number of entries with an "i" (Information) Icon in the top few rows. Copy the contents of those rows and email them to the MXUnit google group with an explanation of what the plugin should be doing that it's not doing
-# Alternately, you can open the raw law and copy the appropriate lines which you'll find toward the bottom of the file. To get to the Eclipse error log: Help \-\- About Eclipse \-\- Installation Details \-\- View Error Log
+# Alternately, you can open the raw law and copy the appropriate lines which you'll find toward the bottom of the file. To get to the Eclipse error log: Help -- About Eclipse -- Installation Details -- View Error Log
 
-After you do that, you can remove the \-debug from your eclipse.ini file
+After you do that, you can remove the -debug from your eclipse.ini file
 
 
 
@@ -50,12 +52,16 @@ h2. Using the RemoteFacadeTester.cfm
 The RemoteFacadeTester.cfm is a great help in diagnosing problems, especially for removing the plugin from the equation so that you can follow normal ColdFusion debugging processes that you're used to.
 
 Open a file named "RemoteFacadeTester.cfm" in the mxunit/samples directory. This file is included in the distribution. At the top of the file, you'll see this content:
-```<!--- change these as necessary --->
+```
+<!--- change these as necessary --->
 <cfset mycomponent = "mxunit.PluginDemoTests.HodgePodgeTest">
 <cfset myfunction = "testNotEquals">
-<cfset remoteURL = "http://localhost/mxunit/framework/RemoteFacade.cfc?wsdl">```Replace the variables with the component, function, and URL you're trying to invoke. Run that RemoteFacadeTester.cfm in your browser and inspect the output. Look at the CFDumps. It'll show you the result of running the test when run directly, when run through a testsuite, and when run through the RemoteFacade.cfc URL. All 3 results should be roughly the same. As an example, the last cfdump should look something like this: !assets/remotefacadetester.png!
+<cfset remoteURL = "http://localhost/mxunit/framework/RemoteFacade.cfc?wsdl">
+```
 
-{warning}If you're using this to test code that depends on setup in&nbsp; your Application.cfc \-\- especially ORM-related functionality, then you'll need to copy this file into your application{warning}
+Replace the variables with the component, function, and URL you're trying to invoke. Run that RemoteFacadeTester.cfm in your browser and inspect the output. Look at the CFDumps. It'll show you the result of running the test when run directly, when run through a testsuite, and when run through the RemoteFacade.cfc URL. All 3 results should be roughly the same. As an example, the last cfdump should look something like this: !assets/remotefacadetester.png!
+
+*If you're using this to test code that depends on setup in&nbsp; your Application.cfc -- especially ORM-related functionality, then you'll need to copy this file into your application*
 
 h2. My tests load but either never finish or throw inexplicable errors with  no stack trace
 
