@@ -24,3 +24,4 @@ MXUnit is a proven and robust test framework and Eclipse plugin used by the some
   * [[Bob Silverberg|http://www.silverwareconsulting.com/]] ([[@elegant_chaos|http://twitter.com/elegant_chaos]])
   * [[John Whish|http://www.aliaspooryorik.com/]] ([[@aliaspooryorik|http://twitter.com/aliaspooryorik]])
   * [[Ryan Anklam|http://blog.bittersweetryan.com/]] ([[@bittersweetryan|http://twitter.com/bittersweetryan]])
+  * [[Marcus Fernström|http://marcusfernstrom.com/]] ([[@MarcusFernstrom|https://twitter.com/MarcusFernstrom]])
