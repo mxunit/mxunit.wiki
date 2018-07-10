@@ -1,7 +1,3 @@
-{section}
-{column:width=60%}
-{toc:maxLevel=5}
-
 h1. Introduction
 
 If you're using git as your SCM, you'll need to install the Jenkins [[git plugin|https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin]] , potentially configure it, and properly configure your git projects.
@@ -37,9 +33,4 @@ In the *git* section of your job configuration, you'll simply add one or more gi
 
 Jenkins will attempt to clone that repo, using your public key for authentication. Ensure 2 things:
 # You can clone from that URL from the command line, without any prompts for passphrases
-# Jenkins is running under a user account that has a public key. In  my case, I run Jenkins under my user account, so it's using the same key  that I'm using from cmd{column}
-{column:width=5%}{column}
-{column:width=35%}
-h6. Navigate space
-
-{pagetree:searchBox=true\|expandCollapseAll=true\|startDepth=1}{column}{section}
+# Jenkins is running under a user account that has a public key. In  my case, I run Jenkins under my user account, so it's using the same key  that I'm using from cmd
