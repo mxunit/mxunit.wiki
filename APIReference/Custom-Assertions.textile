@@ -20,7 +20,6 @@ Assertion Rules:
 
 The code for this might look like:
 ```
-
 <cffunctionname="testValidEmailAddress">
  <cfscript>
  varemailRegEx="^\[A-Za-z0-9\]((\[_\.\-\]?\[a-zA-Z0-9\]+)*)@(\[A-Za-z0-9\]+)((\[\.\-\]?\[a-zA-Z0-9\]+)*)\.(\[A-Za-z\]{2,})$";
@@ -28,19 +27,17 @@ The code for this might look like:
  assertTrue(refind(emailRegEx,emailAddress)lt1,"Invalidemailaddressformat");
  </cfscript>
  </cffunction>
-
 ```
+
 This is fine, but you could save yourself some typing and some Ctrl+C/Ctrl+V errors.  How about something that looks like this instead?
 
 ```
-
 <cffunctionname="testValidEmailAddress">
  <cfscript>
  varemailAddress="somebody@somewhere.com";
  assertIsValidEmail(emailAddress);
  </cfscript>
  </cffunction>
-
 ```
 
 Much better\! And this has the added bonus of _not_ having to find a replace hundreds of complex regular expressions in your code; you would just do that in one place.
@@ -50,8 +47,6 @@ Here's how:
 1. Write a test for your assertion:
 
 ```
- <cfscript>
-
 <cfcomponent name="ValidEmailAssertionTest" extends="mxunit.framework.TestCase" >
 
 <cffunction name="testAssertIsValidEmail">
@@ -76,7 +71,6 @@ The above fails because we do not yet have ValidEmailAssertion written. *Note{*}
 2. Write the assertion
 
 ```
-
 <cfcomponent name="ValidEmailAssertion" >
 
 <cffunction name="assertIsValidEmail" returntype="boolean" >
@@ -96,14 +90,11 @@ The above fails because we do not yet have ValidEmailAssertion written. *Note{*}
 </cffunction>
 
 </cfcomponent>
-
 ```
-
 
 You could also leverage existing assertions and write the following instead:
 
 ```
-
 <cfcomponent name="ValidEmailAssertion" >
 
 <cffunction name="assertIsValidEmail" returntype="boolean" >
@@ -131,7 +122,6 @@ Ok. Now when we run our test, we're in the green. Our new assertion works as exp
 3. Decide how you want to load the new code. The options are for each test or for{_}all_ tests. You've already seen how to load custom assertions in your code. This can also be done in setUp().
 
 ```
-
 <cfcomponent name="ValidEmailAssertionTest" extends="mxunit.framework.TestCase" >
  ...
 <cffunction name="setUp">
