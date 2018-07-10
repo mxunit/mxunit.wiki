@@ -1,4 +1,3 @@
-{toc}
 [[CFEclipse|http://cfeclipse.org]] and [[ColdFusion Builder|http://www.adobe.com/products/coldfusion/cfbuilder/features/]] give you the same snippet functionality you know and love from ColdFusion Studio. When you download MXUnit, you get a directory of snippets (and key combos) that you can apply to your own snippets. These snippets live in mxunit/eclipse/snippets. You can copy them manually, or use a bundled ANT task.
 
 You can read [[my writeup on why I love snippets here|http://blog.mxunit.org/2009/04/timesavers-cfeclipse-snippets.html]] . [[Matt Gifford's|http://www.mattgifford.co.uk/coldfusion-builder-snippets/]] is worth a read, too.
@@ -26,16 +25,13 @@ The first time you do this, it'll be a two step process. Step 1 has you creating
 # Right click on "copysnippets.xml" and select "Run as ANT build"
 # This will copy the mxunit snippets into your existing Eclipse snippets directory, and it will copy the mxunit keycombos into your keycombos file. It will NOT overwrite your existing key combos. It will make a backup of your keycombos file.
 
-{tip}The paths must be forward slashes\!
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; On my computer, the path is:
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; snipdir.options=C:/Users/Marc/Documents/My Dropbox/CFEclipseSnippets
+**The paths must be forward slashes!**
 
-this can be a comma-separated list, too, just in case you have multiple snippets locations
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; (for different eclipse installs, for example)
+**&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; On my computer, the path is:**
+**&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; snipdir.options=C:/Users/Marc/Documents/My Dropbox/CFEclipseSnippets**
 
-
-{tip}
+**this can be a comma-separated list, too, just in case you have multiple snippets locations**
+**&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; (for different eclipse installs, for example)**
 
 h2. Step 3: Refresh your Snip Tree View
 
@@ -49,7 +45,7 @@ h2. Step 4: Give it a shot
 # In that file, type "mxunit", and then hit "ctrl-j", which is the default key sequence to execute a snippet insertion
 # Your file will now have a test case stub.
 
-{tip}Explore the different packages and snippets in the "mxunit" directory in the Snip Tree View to see what other snippets are available\!{tip}
+*Explore the different packages and snippets in the "mxunit" directory in the Snip Tree View to see what other snippets are available!*
 
 h2. Step 5: Share your snippets with your other computers
 
