@@ -1,7 +1,4 @@
-{section}
-{column:width=60%}
-
-{toc:maxLevel=5}In the first installment, I showed how to get Jenkins set up and connected to your SVN  server. In this entry, I'll demonstrate how to run your MXUnit tests in a Jenkins  project.
+In the first installment, I showed how to get Jenkins set up and connected to your SVN  server. In this entry, I'll demonstrate how to run your MXUnit tests in a Jenkins  project.
 
 h2. Assumptions
 
@@ -58,18 +55,3 @@ This wasn't a Hudson problem. It wasn't an MXUnit problem. Turns out, it was  th
 Open up ant.bat in Textpad. Notice that it's in Unix format. Change the  format to "PC". Click Save.
 
 Rerun the Hudson build. Oh Joy. Oh Rapture. A fully functioning test run with  test results. Let the CI begin.
-
-
-
-
-
-{column}
-{column:width=5%}
-
-{column}
-{column:width=35%}
-
-h6. Navigate space
-{pagetree:searchBox=true|expandCollapseAll=true|startDepth=1}
-{column}
-{section}
