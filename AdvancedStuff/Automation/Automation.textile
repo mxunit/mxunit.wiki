@@ -1,1 +1,1 @@
-{pagetree:root=Automation}[[Continuous Integration with Hudson, ANT, and MXUnit|CFObjective 2010 -- Continuous Integration with Hudson, ANT, and MXUnit]]
+[[Continuous Integration with Hudson, ANT, and MXUnit|CFObjective 2010 -- Continuous Integration with Hudson, ANT, and MXUnit]]
