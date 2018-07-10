@@ -11,7 +11,8 @@ This supports the following HTTP authentication mechanisms - BASIC, DIGEST, and 
 
 The default testrunner (/mxunit/runner/HttpAntRunner.cfc) accepts either individual test cases or directories of tests to run. This runner returns only JUnitReport formated XML. These XML files{_}may_ optionally be used by the JUnitReport Ant task to generate nice HTML reports. Example usage:
 
-```<junitreport todir="${junit.out.dir.html}">
+```
+<junitreport todir="${junit.out.dir.html}">
   <fileset dir="${output.dir}">
     <include name="*.xml"/>
    </fileset>
@@ -20,11 +21,13 @@ The default testrunner (/mxunit/runner/HttpAntRunner.cfc) accepts either individ
 ```
 Note that the mxunit-ant.jar must be in Ant's class path. This can be done by specifying the taskdef tag like this:
 
-```<taskdef name="mxunittask" classname="org.mxunit.ant.MXUnitAntTask" classpath="${mxunit.jar}" />
+```
+<taskdef name="mxunittask" classname="org.mxunit.ant.MXUnitAntTask" classpath="${mxunit.jar}" />
 ```
 and then coding the rest of the MXunit Ant task ...
 
-```<mxunittask server="localhost"
+```
+<mxunittask server="localhost"
             port="8500"
             defaultrunner="/mxunit/runner/HttpAntRunner.cfc"
             outputdir="${output.dir}"
@@ -94,7 +97,8 @@ h3. Examples
 
 This example illustrates a minimal amount of code required to run one directory of tests.  Note that this example does not save any results. This may be useful for automated deployments.
 
-```<?xml version="1.0" encoding="ISO-8859-1"?>
+```
+<?xml version="1.0" encoding="ISO-8859-1"?>
 <project name="MXUnitTask" basedir="." default="runtests">
 
   <target name="runtests" description="Run a dir of tests recursively">
@@ -106,9 +110,11 @@ This example illustrates a minimal amount of code required to run one directory 
 
   </target>
 </project>
-```This example runs both directories of and individual tests, saves the output to $\{output.dir}, generates a JUnit report, and  opens a web browser with the JUnit report.
+```
+This example runs both directories of and individual tests, saves the output to $\{output.dir}, generates a JUnit report, and  opens a web browser with the JUnit report.
 
-```<?xml version="1.0" encoding="ISO-8859-1"?>
+```
+<?xml version="1.0" encoding="ISO-8859-1"?>
 <project name="MXUnitTask" basedir="." default="main">
 
     <property name="mxunit.jar" value="../ant/lib/mxunit-ant.jar" />
