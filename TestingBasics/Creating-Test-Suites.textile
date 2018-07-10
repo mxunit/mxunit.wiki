@@ -23,14 +23,16 @@ Create an empty ColdFusion page and save it as MyTestSuite.cfm in/mxunit/doc/tut
 
 Type the following code into the template:
 
-```<cfscript>
+```
+<cfscript>
  testSuite = createObject("component","mxunit.framework.TestSuite").TestSuite();
 </cfscript>
 
 ```
 *3. Tell the TestSuite what tests to add*
 
-```<cfscript>
+```
+<cfscript>
  testSuite = createObject("component","mxunit.framework.TestSuite").TestSuite();
  //Add all runnable methods in MyComponentTest
  testSuite.addAll("mxunit.samples.MyComponentTest");
@@ -40,10 +42,10 @@ Type the following code into the template:
  testSuite.add("mxunit.samples.MyOtherComponentTest","aTestFunctionThatDoesNotBeginWithTest,anotherTestFunctionThatDoesNotBeginWithTest");
 
 </cfscript>
-
 ```
 *4. Run the TestSuite*
-```<cfscript>
+```
+<cfscript>
  testSuite = createObject("component","mxunit.framework.TestSuite").TestSuite();
  testSuite.addAll("mxunit.samples.MyComponentTest");
  testSuite.addAll("mxunit.samples.MyOtherComponentTest");
@@ -53,7 +55,8 @@ Type the following code into the template:
 </cfscript>
 ```
 *5. Do something with the output*
-```<cfscript>
+```
+<cfscript>
 testSuite = createObject("component","mxunit.framework.TestSuite").TestSuite();
 testSuite.addAll("mxunit.samples.MyComponentTest");
 testSuite.addAll("mxunit.samples.MyOtherComponentTest"); //Identical to above
@@ -62,9 +65,7 @@ results = testSuite.run();
 //Now print the results. Simple\!
 writeOutput(results.getResultsOutput('html')); //See next section for other output formats
 </cfscript>
-
 ```
-
 
 *6. Run the suite in your web browser*
 
