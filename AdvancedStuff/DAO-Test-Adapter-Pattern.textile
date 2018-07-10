@@ -59,7 +59,6 @@ Let's refactor the above example and write a test for it. Johnny TDD says, "Gee,
 *1. Write the test first ...*
 
 ``` 
-
 <cffunction name="testCreateAdapter" access="public">
  <cfscript>
    adapter = createObject("component","DAOTestAdapter");
@@ -67,7 +66,6 @@ Let's refactor the above example and write a test for it. Johnny TDD says, "Gee,
    assertTrue(val,"Should return true on insert success.");
  </cfscript>
 </cffunction>
-
 ```
 
 *2. Extend the DAO component under test to DAOTestAdapter*
