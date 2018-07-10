@@ -26,7 +26,7 @@ The code for this might look like:
  varemailAddress="somebody@somewhere.com";
  assertTrue(refind(emailRegEx,emailAddress)lt1,"Invalidemailaddressformat");
  </cfscript>
- </cffunction>
+</cffunction>
 ```
 
 This is fine, but you could save yourself some typing and some Ctrl+C/Ctrl+V errors.  How about something that looks like this instead?
@@ -37,7 +37,7 @@ This is fine, but you could save yourself some typing and some Ctrl+C/Ctrl+V err
  varemailAddress="somebody@somewhere.com";
  assertIsValidEmail(emailAddress);
  </cfscript>
- </cffunction>
+</cffunction>
 ```
 
 Much better\! And this has the added bonus of _not_ having to find a replace hundreds of complex regular expressions in your code; you would just do that in one place.
