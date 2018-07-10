@@ -1,9 +1,3 @@
-{section}
-
-{column:width=60%}
-
-{toc:maxLevel=5}
-
 h1. Introduction
 
 For [[CFMongoDB|https://github.com/marcesher/cfmongodb]] , I wanted to run all tests on a schedule, either when a source code change was detected on github, or every day. I didn't want to have Mongo running all the time \-\- just when the tests needed to run. Ideally, my CI process would start Mongo, run the tests, and stop Mongo when finished.&nbsp;
@@ -12,7 +6,6 @@ Here's how I accomplished that.
 
 
 h1. Installing MongoDB as a service
-
 
 It was easiest for me to achieve this workflow by starting MongoDB as&nbsp; a Windows service because then I could simply use NET START and NET STOP commands rather than spinning up Mongod.exe and killing it.
 
@@ -59,13 +52,3 @@ Fortunately, you can add ANT targets to start and stop these services which won'
 ```
 
 &nbsp;Then, in the Jenkins config, I simply specify *"startMongoService runtests stopMongoService"* as the ANT targets to run.
-
-{column}
-{column:width=5%}
-
-{column}
-{column:width=35%}
-
-h6. Navigate space
-{pagetree:searchBox=true|expandCollapseAll=true|startDepth=1}
-{column}{section}
