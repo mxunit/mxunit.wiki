@@ -3,20 +3,16 @@
 For example, if you mock an object like this:
 
 ```
-
   myMock = mock("foo");
   myMock.bar("{string}").returns(true);
-
 ```
 
 And it's subsequently invoked like this:
 
 
 ```
-
   some_bool = myMock.bar(2);
   assert(some_bool);
-
 ```
 
 This will fail because myMock.foo(...) is expecting a string, which the integer 2 is not. What's happening is that when you call myMock.bar(2), MXUnit thinks you're defining a new mock rather than executing it.
@@ -48,5 +44,3 @@ function testSomething(){
 }
 ```
 If the component to be mocked doesn't use named parameters as illustrated above, you must also not used named parameters.
-
-----
