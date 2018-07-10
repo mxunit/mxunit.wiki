@@ -22,11 +22,8 @@ learning curve and how I finally achieved ORM enlightenment.
 
 h3. Download
 
-[[Here you go|^marc_esher_cfobjective_2011_orm_zen.zip]]
+[[Here you go|https://github.com/marcesher/ormzen/blob/master/preso/orm_zen.pdf]]
 
 h3. Github
 
 [[Here you go|https://github.com/marcesher/ormzen]]
-
-
-h2.
