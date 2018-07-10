@@ -23,48 +23,54 @@ Create an empty ColdFusion page and save it as MyTestSuite.cfm in/mxunit/doc/tut
 
 Type the following code into the template:
 
-```<cfscript>
+```
+<cfscript>
  testSuite = createObject("component","mxunit.framework.TestSuite").TestSuite();
 </cfscript>
 
 ```
 *3. Tell the TestSuite what tests to add*
 
-```<cfscript>
+```
+<cfscript>
  testSuite = createObject("component","mxunit.framework.TestSuite").TestSuite();
+
  //Add all runnable methods in MyComponentTest
  testSuite.addAll("mxunit.samples.MyComponentTest");
  testSuite.addAll("mxunit.samples.MyOtherComponentTest"); //Identical to above
- //add explicit test cased (don't start with 'test').
- //Note you can add more than one at a time as a list
+
+ // Add explicit test cased (don't start with 'test').
+ // Note you can add more than one at a time as a list
  testSuite.add("mxunit.samples.MyOtherComponentTest","aTestFunctionThatDoesNotBeginWithTest,anotherTestFunctionThatDoesNotBeginWithTest");
 
 </cfscript>
 
 ```
 *4. Run the TestSuite*
-```<cfscript>
+```
+<cfscript>
  testSuite = createObject("component","mxunit.framework.TestSuite").TestSuite();
  testSuite.addAll("mxunit.samples.MyComponentTest");
  testSuite.addAll("mxunit.samples.MyOtherComponentTest");
  testSuite.add("mxunit.samples.MyOtherComponentTest","aTestFunctionThatDoesNotBeginWithTest,anotherTestFunctionThatDoesNotBeginWithTest");
- //Run the tests and save everything in "results"
+
+ // Run the tests and save everything in "results"
  results = testSuite.run();
 </cfscript>
 ```
 *5. Do something with the output*
-```<cfscript>
+```
+<cfscript>
 testSuite = createObject("component","mxunit.framework.TestSuite").TestSuite();
 testSuite.addAll("mxunit.samples.MyComponentTest");
 testSuite.addAll("mxunit.samples.MyOtherComponentTest"); //Identical to above
 testSuite.add("mxunit.samples.MyOtherComponentTest","aTestFunctionThatDoesNotBeginWithTest,anotherTestFunctionThatDoesNotBeginWithTest");
 results = testSuite.run();
-//Now print the results. Simple\!
+
+// Now print the results. Simple!
 writeOutput(results.getResultsOutput('html')); //See next section for other output formats
 </cfscript>
-
 ```
-
 
 *6. Run the suite in your web browser*
 
