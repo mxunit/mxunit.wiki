@@ -15,12 +15,14 @@ This particular process works in two parts that both do the same kind of thing
 # Query another database and fetch around 950k rows. Loop over those rows and "do other stuff"
 
 The app was crashing in that second part, right around 770k rows. Here's a snippet:
-```<cfloop query="records" startrow="#startRow#" endrow="#endRow#">
+```
+<cfloop query="records" startrow="#startRow#" endrow="#endRow#">
 	<cfset recCount++ />
 	<cfset row = doStuff(records, records.currentrow, recCount)>
 	<cfset arrayAppend( rows, row )>
 </cfloop>
-```It's your standard cfloop over a query.
+```
+It's your standard cfloop over a query.
 
 h1. Heap memory, before
 
@@ -34,7 +36,8 @@ h1. The code, after
 
 After seeing that all of the memory was being consumed inside of loop tags, I looked at the two cfloops that were running. My thought process was something like, "If we're doing a cfloop query='', and if the memory analyzer is telling me that each loop is retaining thousands of objects related to that query, then how can I perform the same loop without giving the query to the loop?" It should come as no surprise that the answer was:
 
-```ColdFusion<cfloop from="#startRow#" to="#endRow#" index="i">
+```
+ColdFusion<cfloop from="#startRow#" to="#endRow#" index="i">
 	<cfset recCount++ />
 	<cfset row = doStuff(records, i, recCount)>
 	<cfset arrayAppend( rows, row )>
