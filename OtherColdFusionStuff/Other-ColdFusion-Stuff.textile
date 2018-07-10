@@ -2,4 +2,4 @@
 
 [[How cfcomponent output="true"  can affect memory consumption|How cfcomponent output=true  can affect memory consumption]]
 
-[[How cfloop query="" killed a ColdFusion server|How cfloop query= killed a ColdFusion server]]
+[[How cfloop query="" killed a ColdFusion server|How-cfloop-query-killed-a-ColdFusion-server]]
