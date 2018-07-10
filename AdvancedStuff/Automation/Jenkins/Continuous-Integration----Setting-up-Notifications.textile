@@ -1,8 +1,3 @@
-{section}
-{column:width=60%}
-
-{toc:maxLevel=5}
-
 h1. Communicating Build Results
 
 
@@ -74,20 +69,3 @@ Importantly, *what I don't get*: noise. I don't get notified  on every build via
 h1. Summary
 
 Continuous Integration is about communication. It's about noise control. And  so far I'm discovering that Jenkins is performing admirably. You can configure  different methods of communication, all hooked into source control, with  different "strategies" (on every build, on every change, etc). I appreciate this  level of configurability. In addition, I was able to get all of this going  without reading a single page of documentation. I think that speaks to Jenkins's  ease of use.
-
-
-
-
-
-{column}
-{column:width=5%}
-
-
-
-{column}
-{column:width=35%}
-
-h6. Navigate space
-{pagetree:searchBox=true|expandCollapseAll=true|startDepth=1}
-{column}
-{section}
