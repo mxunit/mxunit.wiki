@@ -2,8 +2,8 @@ h2. Getting Started with MXUnit
 
 We built MXUnit to make it as easy as possible to write tests. The framework   is designed to facilitate, not get in the way. So, let's write some code.
 
-*Setup*: [[http://mxunit.org/download.cfm]
-* [Download|http://mxunit.org/download.cfm]] and    install MXUnit directly under your webroot; e.g.; [[http://localhost:8500/mxunit/]
+*Setup*: [[http://mxunit.org/download.cfm]]
+* [[Download|http://mxunit.org/download.cfm]] and install MXUnit directly under your webroot; e.g.; [[http://localhost:8500/mxunit/]]
 * Create a directory in /mxunit/doc/tutorial and call it mytests
 
 Following Kent Beck's Test Driven Development (TDD) we will follow this simple method:
@@ -12,11 +12,12 @@ Following Kent Beck's Test Driven Development (TDD) we will follow this simple m
 # Write the component
 # Watch the test pass
 
-*1.Write the test* *{_}first{_}*.
+*1.Write the test _first_*.
 
 Type the following code into a new file called MyComponentTest.cfc and save it to /mxunit/doc/tutorial/mytests
 
-```<cfcomponent displayname="MyComponentTest"  extends="mxunit.framework.TestCase">
+```
+<cfcomponent displayname="MyComponentTest"  extends="mxunit.framework.TestCase">
   <cffunction name="testAdd" access="public" returntype="void">
   <cfscript>
     mycomponent = createObject("component","MyComponent");
@@ -26,30 +27,31 @@ Type the following code into a new file called MyComponentTest.cfc and save it t
    </cfscript>
    </cffunction>
 </cfcomponent>
+```
+*2. Watch the test fail.*
 
-```{*}2. Watch the test fail.*
-
-[http://localhost:8500/mxunit/doc/tutorial/mytests/MyComponentTest.cfc?method=runTestRemote|http://localhost:8500/mxunit/doc/tutorial/mytests/MyComponentTest.cfc?method=runTestRemote]]
+[[http://localhost:8500/mxunit/doc/tutorial/mytests/MyComponentTest.cfc?method=runTestRemote|http://localhost:8500/mxunit/doc/tutorial/mytests/MyComponentTest.cfc?method=runTestRemote]]
 Change the server name and port as needed.
 You should see this:
 
 !assets/mx-testfail-1.png!
 
-Believe it or not, this is good\! This error is exactly what we expect. This tells us that our component, MyComponent, does not exist.
+Believe it or not, this is good! This error is exactly what we expect. This tells us that our component, MyComponent, does not exist.
 
 *3. Write the component.*
 
 Type the following code into a new file called MyComponent.cfc and save it to /mxunit/doc/tutorial/mytests
 
-```<cfcomponent displayname="MyComponent" >
+```
+<cfcomponent displayname="MyComponent" >
   <cffunction name="add" access="public" returntype="numeric">
     <cfargument name="num1" type="numeric" />
     <cfargument name="num2" type="numeric" />
     <cfreturn num1+num2>
   </cffunction>
 </cfcomponent>
-
-```{*}4. Watch the test pass.*
+```
+*4. Watch the test pass.*
 
 [[http://localhost:8500/mxunit/doc/tutorial/mytests/MyComponentTest.cfc?method=runTestRemote|http://localhost:8500/mxunit/doc/tutorial/mytests/MyComponentTest.cfc?method=runTestRemote]]
 You should see this:
