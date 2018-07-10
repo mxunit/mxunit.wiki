@@ -1,26 +1,24 @@
-{toc}
-
 h1. Expectations
 
 Adjust your expectations. Make no mistake: you are configuring a naked server just as you would if you were configuring a brand new instance in your own environment. You are merely renting space and compute power from Amazon, nothing more.
 
 
-{warning}From the moment you start creating an  account to the time you have your first live, web-accessible, ColdFusion  instance, give yourself at least *3 hours*. It's not that it's  complicated, it's that you'll do a lot of waiting... waiting on your  first EC2 instance to boot, waiting for software to download, and  waiting for software to install.&nbsp; {warning}
+*From the moment you start creating an  account to the time you have your first live, web-accessible, ColdFusion  instance, give yourself at least *3 hours*. It's not that it's  complicated, it's that you'll do a lot of waiting... waiting on your  first EC2 instance to boot, waiting for software to download, and  waiting for software to install.&nbsp;*
 
 h2. Stop vs. Terminate
 
 These terms will have no meaning to you... yet.
 
-If you are blessed, as I am, with a loving spouse and beautiful children, you know that all chairs \-\- especially ones facing computing devices \-\- are equipped with sensors that, upon ass hitting seat, send out warning signals indicating that you are about to engage in illicit bit fiddling which must at all costs be interrupted. "Daddy\!\!\!\!1\!\!1\!\!\! I need milk\!", and its ilk. Take heart. Amazon's instances are not necessarily throwaway VMs that turn to rags upon the stroke of midnight.
+If you are blessed, as I am, with a loving spouse and beautiful children, you know that all chairs \-\- especially ones facing computing devices -- are equipped with sensors that, upon ass hitting seat, send out warning signals indicating that you are about to engage in illicit bit fiddling which must at all costs be interrupted. "Daddy!!!!1!!1!!! I need milk!", and its ilk. Take heart. Amazon's instances are not necessarily throwaway VMs that turn to rags upon the stroke of midnight.
 
 You have two choices with any VMs you create during this session: "*stop*" and "*terminate*". It's quite simple. Stop means "shut down, as I wish to use ye later". Terminate means "Yer dead ta me". A stopped instance can be rebooted. A terminated instance can only be mourned and forgotten.&nbsp;
 
-{tip}When creating your first intstance, don't Terminate anything. Choose "Stop" instead. *You will not pay any more for stopped instances{*}{tip}
+*When creating your first intstance, don't Terminate anything. Choose "Stop" instead. *You will not pay any more for stopped instances*
 
 
 h1. Launching your first EC2 Instance
 
-Once you've signed up, you'll go to your AWS Console: [[https://console.aws.amazon.com/ec2/home]
+Once you've signed up, you'll go to your AWS Console: [[https://console.aws.amazon.com/ec2/home]]
 
 It'll be empty to start. You should have some tabs at the top of the screen. Click the EC2 tab. If it's not available, or if it gives you a screen indicating you haven't signed up for EC2 yet, go through the steps to sign up. Again, don't fret: you're not signing away your mortgage or jeopardizing your family's supper.
 
@@ -36,7 +34,7 @@ Here's your first "real" decision, and you needn't labor over it. Essentially, y
 
 *If you choose 64 bit, you're going to pay more.* The reason is that EC2 comes in a variety of "sizes", from "small" to humongous. Obviously, 32 bit doesn't do humongous because 32 bit can only address so much memory.
 
-{tip}My advice: don't expect to make the best decision right away. You'll most likely end up configuring a different kind of server eventually. For now, concentrate on getting started, not getting it right{tip}
+*My advice: don't expect to make the best decision right away. You'll most likely end up configuring a different kind of server eventually. For now, concentrate on getting started, not getting it right*
 
 h3. Launch or Spot?
 
@@ -56,7 +54,7 @@ On the next screen you'll be prompted to create a Security Group for this new in
 
 At the very least, to start, you'll want to *Add* "SSH" as a rule. No, Windows servers don't have SSH, but you're going to install it, so add the rule now.
 
-{tip}Give this Security Group a meaningful name, like "Win2k8" or some such thing.{tip}
+*Give this Security Group a meaningful name, like "Win2k8" or some such thing.*
 
 h3. The Meter is now running
 
@@ -87,7 +85,7 @@ h2. The Software you need
 
 At this point, I'm going to describe how to set up a Windows server. If you're on Linux, you know how to do all of this already.
 
-{note} I hope, at some point, Adobe will either provide supported AMIs or allow us to publish our own AMIs. As of this writing, neither are true. This means you need to start from scratch.{note}
+*I hope, at some point, Adobe will either provide supported AMIs or allow us to publish our own AMIs. As of this writing, neither are true. This means you need to start from scratch.*
 
 
 Download the following:
@@ -98,13 +96,13 @@ Download the following:
 * ColdFusion
 * The latest CF updater
 * Any CF hotfixes
-* A respectable text editor, like Notepad+\+ or Notepad2 or Textpad. This is listed as required because Notepad sucks. Period.
-* [WinSSH|http://www.bitvise.com/winsshd]] by bitvise. I tried FreeSSH and it didn't work on Windows 2008. YMMV. WinSSH licensing seemed reasonable to me, and it worked flawlessly.
+* A respectable text editor, like Notepad++ or Notepad2 or Textpad. This is listed as required because Notepad sucks. Period.
+* [[WinSSH|http://www.bitvise.com/winsshd]] by bitvise. I tried FreeSSH and it didn't work on Windows 2008. YMMV. WinSSH licensing seemed reasonable to me, and it worked flawlessly.
 
 *Optional*
 * [[Launchy|http://blog.mxunit.org/2009/04/timesavers-launchy.html]] . Because a man without a key launcher just ain't livin'.
 * Tortoise SVN
-* [[Git Bash|http://en.kioskea.net/faq/499-git-for-windows]]&nbsp;
+* [[Git Bash|http://en.kioskea.net/faq/499-git-for-windows]]
 * BareTail if you want to sanely read log files
 
 h2. Installation
@@ -151,7 +149,7 @@ If you want to more easily deploy code to Windows, you'll probably do so over SS
 
 Assuming you've installed the WinSSH software linked above, you can now associate this ec2-user with SSH. To do so, open WinSSH, click the "settings" link, Click the Windows Accounts tab, and add the Windows ec2-user.
 
-h2. Whew\!
+h2. Whew!
 
 Who knew that setting up a server would be *the same amount of work as building you own CF Server?* Well... that's what you're doing, so it shouldn't be a surprise, Just because you're paying by the hour doesn't mean you get any work for free (until Adobe provides AMIs...)
 
@@ -159,15 +157,15 @@ h2. Let's test
 
 Assuming you have set up your web server, installed ColdFusion, and opened the ports in both Amazon Security Group and Windows Firewall, your server is now online. Put a test.cfm file in your web root (wherever you have that configured in your webserver), give it contents like <cfoutput>#now()#</cfoutput>.
 
-From within that server (i.e. RDP'd into it), load that file at [[http://localhost/test.cfm]. If you see the current date and time, you're almost there.
+From within that server (i.e. RDP'd into it), load that file at [[http://localhost/test.cfm]]. If you see the current date and time, you're almost there.
 
 h2. What's the public URL?
 
-If you've followed all of the above, a test .cfm page loads correctly at localhost. Now we need to ensure it's available publicly. On your AWS console, click on your instance. In the bottom frame, you'll see 2 URLs, a "private" and a "public". The private will be a 10.xxx address, and the public will be an "ec2-xxx" domain. Right now, we're interested in that public domain. Copy it. It'll be something inscrutable like "ec2-174-129-164-113.compute-1.amazonaws.com". From your machine \-\- NOT in your RDP screen but your "this is where I pay my bills and search for recipes and play Elmo games with my kids" machine,&nbsp; Paste that into your browser. It'll be something like "\[http://ec2-174-129-164-113.compute-1.amazonaws.com/test.cfm|]]".
+If you've followed all of the above, a test .cfm page loads correctly at localhost. Now we need to ensure it's available publicly. On your AWS console, click on your instance. In the bottom frame, you'll see 2 URLs, a "private" and a "public". The private will be a 10.xxx address, and the public will be an "ec2-xxx" domain. Right now, we're interested in that public domain. Copy it. It'll be something inscrutable like "ec2-174-129-164-113.compute-1.amazonaws.com". From your machine \-\- NOT in your RDP screen but your "this is where I pay my bills and search for recipes and play Elmo games with my kids" machine,&nbsp; Paste that into your browser. It'll be something like "[[http://ec2-174-129-164-113.compute-1.amazonaws.com/test.cfm|]]".
 
 You should get the current date and time, similar to what you saw when running from localhost a few minutes ago
 
-{warning}If it spins and you get a timeout, or you get a "connection dropped" error, your firewall is most likely misconfigured.{warning}
+*If it spins and you get a timeout, or you get a "connection dropped" error, your firewall is most likely misconfigured.*
 
 
 h2. Next steps
