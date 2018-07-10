@@ -1,9 +1,9 @@
-{toc:minLevel=4}I have tried to anticipate the most common problems and address them in the Help that comes with the MXUnit Eclipse plugin. You should always consult the Help first\! (The help is the Question Mark icon in the plugin view)
+I have tried to anticipate the most common problems and address them in the Help that comes with the MXUnit Eclipse plugin. You should always consult the Help first! (The help is the Question Mark icon in the plugin view)
 
 
 h4. Q: What version of Eclipse will the plugin work in?
 
-A: As of right now, Eclipse 3.4 and later. If you need a version that works on Eclipse 3.3, use [[http://mxunit.org/update33] as the update site
+A: As of right now, Eclipse 3.4 and later. If you need a version that works on Eclipse 3.3, use [[http://mxunit.org/update33]] as the update site
 
 
 h4. Q: Why won't the plugin see "MyFile.cfc" as a test?
@@ -15,7 +15,7 @@ h4. Q: What is a RemoteFacade and what is its purpose?
 A: The RemoteFacade.cfc is a webservice component that acts as a bridge between Eclipse and your tests. It exposes methods, via SOAP, which the plugin uses to communicate with ColdFusion. By default your tests can simply use the RemoteFacade.cfc that lives in the MXUnit framework directory. However, in any case where your tests rely on Application or Session variables, then you'll need a custom RemoteFacade that lives in the same application as your tests. This is quite simple, and the best documentation is in the Plugin itself. Click the green question mark in the MXUnit view.
 
 
-{warning}You do NOT put test code in there\!{warning}
+*You do NOT put test code in there!*
 
 h4. Q: The plugin seems to be ignoring my custom RemoteFacade.cfc URL
 
@@ -35,7 +35,7 @@ A: Because neither Apache Axis nor commons HTTPClient doesn't support it. There 
 
 h4. Q: When I run the tests in the plugin, my Application scope variables aren't present
 
-A: You'll need a custom RemoteFacade.cfc (very easy\!). See the Plugin Help.
+A: You'll need a custom RemoteFacade.cfc (very easy!). See the Plugin Help.
 
 h4. Q: When I run the tests in the plugin, I get "Variable FORM is undefined". Why?
 
@@ -56,7 +56,7 @@ In addition, since the plugin runs the tests via SOAP, the FORM scope is not ava
 
 h4. Q: What do you call a snail in a ship?
 
-A: A Snailor\!
+A: A Snailor!
 
 h4. Q: Does the Plugin work in ColdFusion Builder?
 
