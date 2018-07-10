@@ -1,17 +1,17 @@
 Often, your build.xml file will use the default HttpAntRunner.cfc inside of the mxunit package:
-``` <mxunittask server="${server.name}" port="${server.port}"
-                   defaultrunner="/mxunit/runner/HttpAntRunner.cfc"
-                   verbose="true"
-                   haltonfailure="true"
-                   haltonerror="true">
+```
+<mxunittask server="${server.name}" port="${server.port}"
+            defaultrunner="/mxunit/runner/HttpAntRunner.cfc"
+            verbose="true"
+            haltonfailure="true"
+            haltonerror="true">
 
           <directory runner="/mxunit/runner/HttpAntRunner.cfc"
                      remoteMethod="run"
                      path="${component.path}\mxunit\tests\framework"
                      packageName="mxunit.tests.framework"
                      componentPath="mxunit.tests.framework"
-                     recurse="false"
-                    />
+                     recurse="false" />
 
 </mxunittask>
 ```
@@ -21,16 +21,20 @@ However, it's possible that your tests need to be run under the context of your 
 Fortunately, you can solve this in two simple steps:
 # Create a custom HttpAntRunner.cfc and put it in your application. Perhaps it's at c:/apps/MyBadassApp/tests/HttpAntRunner.cfc
 # In your ANT file, point your mxunit defaultRunner to this new CFC
-```<cfcomponent extends="mxunit.runner.HttpAntRunner"></cfcomponent>```
+```
+<cfcomponent extends="mxunit.runner.HttpAntRunner"></cfcomponent>
+```
 then:
-``` <mxunittask server="${server.name}" port="${server.port}"
-                   defaultrunner="/MyBadassApp/tests/HttpAntRunner.cfc"
-                   verbose="true"
-                   haltonfailure="true"
-                   haltonerror="true">
+```
+<mxunittask server="${server.name}" port="${server.port}"
+            defaultrunner="/MyBadassApp/tests/HttpAntRunner.cfc"
+            verbose="true"
+            haltonfailure="true"
+            haltonerror="true">
 
 ....
 
-</mxunittask>```
+</mxunittask>
+```
 
-{tip}I do this for every application I create{tip}
+*I do this for every application I create*
