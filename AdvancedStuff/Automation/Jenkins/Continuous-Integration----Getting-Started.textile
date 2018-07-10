@@ -1,5 +1,3 @@
-{toc}
-
 This series will demonstrate how to set up a continuous integration (CI) environment for ColdFusion projects using [[Jenkins|http://jenkins-ci.org/]] CI and MXUnit. We'll cover Jenkins setup, MXUnit test runs and JUnit XML output, and a few notification mechanisms (email, IM).
 
 I will not attempt to duplicate the quite thorough documentation available for Jenkins. Rather, I intend to cover enough "getting started" material, and then focus on instructions specific to MXUnit and Jenkins
