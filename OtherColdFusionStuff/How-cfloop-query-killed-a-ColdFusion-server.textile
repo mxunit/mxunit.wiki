@@ -1,5 +1,3 @@
-{toc}
-
 h1. Executive Summary
 
 *How changing a cfloop from a query loop to an index loop eliminated this application's memory problem*
