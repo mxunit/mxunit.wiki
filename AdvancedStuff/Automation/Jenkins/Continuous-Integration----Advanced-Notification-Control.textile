@@ -1,10 +1,4 @@
-{section}
-{column:width=60%}
-
-{toc:maxLevel=5}
-
 h1. Introduction
-
 
 In an earlier post, I wrote about configuring notifications with Jenkins. This  is a follow-up post to demonstrate how to set up even more fine-grained  notification control using the Jenkins [[Email Extension Plugin|http://wiki.Jenkins-ci.org//display/Jenkins/Email-ext+plugin]].
 
@@ -55,19 +49,3 @@ Once it's installed, you go into your project configuration and now you have  mo
 h1. Conclusion
 
 If you want even more noise control, and more meaningful communication, take  the few minutes to install the Jenkins Email Extension Plugin.
-
-
-
-
-
-
-{column}
-{column:width=5%}
-
-{column}
-{column:width=35%}
-
-h6. Navigate space
-{pagetree:searchBox=true|expandCollapseAll=true|startDepth=1}
-{column}
-{section}
