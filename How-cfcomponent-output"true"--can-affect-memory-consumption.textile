@@ -1,8 +1,6 @@
-{toc}
-
 h2. Introduction
 
-Bob Silverberg and I were trying to tackle a memory problem in his unit tests for ValidateThis. Running CF with 1GB of memory, he'd get Out Of Memory Errors and his tests would not complete when run in the browser \-\- i.e. all tests running in a single page request. When run through Eclipse \-\- where each test method is run as a separate request \-\- he had no troubles.
+Bob Silverberg and I were trying to tackle a memory problem in his unit tests for ValidateThis. Running CF with 1GB of memory, he'd get Out Of Memory Errors and his tests would not complete when run in the browser -- i.e. all tests running in a single page request. When run through Eclipse -- where each test method is run as a separate request -- he had no troubles.
 
 This is our story.
 
@@ -22,7 +20,7 @@ I needed to replicate the issue. I got all his code and ran his tests. Fortunate
 
 So, lesson #1 kids: debugging can crash your server
 
-{tip}At this point, I no longer have problems, but Bob still does. Thus, we're not done yet{tip}
+*At this point, I no longer have problems, but Bob still does. Thus, we're not done yet*
 
 h2. Meanwhile, Back at Bob's Ranch
 
@@ -39,7 +37,6 @@ h2. Inspecting data
 
 h3. Narrowing down to "FusionContext"
 
-
 I used Eclipse MAT to inspect the heap dump. When I first loaded it, I opened the "Dominator Tree" and saw the following two entries sucking up a combined 200+MB of RAM:
 * coldfusion.filter.FusionContext
 * coldfusion.bootstrat.BoostrapClassLoader
@@ -53,10 +50,9 @@ Let's look at the big old HashMap in the FusionContext. That looks like somethin
 
 h3. Narrowing down to a Code File
 
-{tip}When working with Eclipse MAT, keep your eyes on the "Inspector View" as you select different items in the "dominator tree" editor{tip}
+*When working with Eclipse MAT, keep your eyes on the "Inspector View" as you select different items in the "dominator tree" editor*
 
-
-This was kind of just dumb luck and I'm not sure exactly what it means. Nonetheless, if you look at the image below, you'll see that when I opened up the HashMap in the FusionContext I had a whole mess of entries for "CFDummyComponent". Clicking on one of those showed \-\- over in the "Inspector" view on the left, that the file was "cfMockRegistry2ecfc" followed by some numbers. This told me that the file associated with that component was "*MockRegistry.cfc*".
+This was kind of just dumb luck and I'm not sure exactly what it means. Nonetheless, if you look at the image below, you'll see that when I opened up the HashMap in the FusionContext I had a whole mess of entries for "CFDummyComponent". Clicking on one of those showed -- over in the "Inspector" view on the left, that the file was "cfMockRegistry2ecfc" followed by some numbers. This told me that the file associated with that component was "*MockRegistry.cfc*".
 
  !assets/memory2.png!
 Then, drilling into one of those instances, you see a lot of *coldfusion.tagext.io.OutputTag* instances.
