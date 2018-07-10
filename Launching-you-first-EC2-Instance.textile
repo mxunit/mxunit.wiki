@@ -9,7 +9,7 @@ h2. Stop vs. Terminate
 
 These terms will have no meaning to you... yet.
 
-If you are blessed, as I am, with a loving spouse and beautiful children, you know that all chairs \-\- especially ones facing computing devices -- are equipped with sensors that, upon ass hitting seat, send out warning signals indicating that you are about to engage in illicit bit fiddling which must at all costs be interrupted. "Daddy!!!!1!!1!!! I need milk!", and its ilk. Take heart. Amazon's instances are not necessarily throwaway VMs that turn to rags upon the stroke of midnight.
+If you are blessed, as I am, with a loving spouse and beautiful children, you know that all chairs -- especially ones facing computing devices -- are equipped with sensors that, upon ass hitting seat, send out warning signals indicating that you are about to engage in illicit bit fiddling which must at all costs be interrupted. "Daddy!!!!1!!1!!! I need milk!", and its ilk. Take heart. Amazon's instances are not necessarily throwaway VMs that turn to rags upon the stroke of midnight.
 
 You have two choices with any VMs you create during this session: "*stop*" and "*terminate*". It's quite simple. Stop means "shut down, as I wish to use ye later". Terminate means "Yer dead ta me". A stopped instance can be rebooted. A terminated instance can only be mourned and forgotten.&nbsp;
 
@@ -50,7 +50,7 @@ On the next screen, you'll be prompted about Key Pairs. These are critical. Pres
 
 h3. Security Group
 
-On the next screen you'll be prompted to create a Security Group for this new instance. Think of a Security Group as a firewall. Once you assign a SG to an instance, that's it. You live with it forever. This does NOT mean you can't change the configuration of this group\! You can.
+On the next screen you'll be prompted to create a Security Group for this new instance. Think of a Security Group as a firewall. Once you assign a SG to an instance, that's it. You live with it forever. This does NOT mean you can't change the configuration of this group! You can.
 
 At the very least, to start, you'll want to *Add* "SSH" as a rule. No, Windows servers don't have SSH, but you're going to install it, so add the rule now.
 
@@ -111,7 +111,7 @@ Install the above just as you would on your own server. Essentially, you're now 
 
 h2. Secure CFAdmin
 
-By now, 4 beers or so in, you should have CF running and be able to connect to CFAdmin (localhost/CFIDE/administrator). Guess what... everyone else can get to it, too, publicly. No, they don't know your password, but you'll want to lock it down. If you've installed apache, here's how to do it (thanks [[Jason Dean|http://www.12robots.com]] \!)
+By now, 4 beers or so in, you should have CF running and be able to connect to CFAdmin (localhost/CFIDE/administrator). Guess what... everyone else can get to it, too, publicly. No, they don't know your password, but you'll want to lock it down. If you've installed apache, here's how to do it (thanks [[Jason Dean|http://www.12robots.com]] !)
 
 In your Apache httpd.conf, add these lines:# Prevent external CFIDE access
 <Location /CFIDE>
@@ -161,7 +161,7 @@ From within that server (i.e. RDP'd into it), load that file at [[http://localho
 
 h2. What's the public URL?
 
-If you've followed all of the above, a test .cfm page loads correctly at localhost. Now we need to ensure it's available publicly. On your AWS console, click on your instance. In the bottom frame, you'll see 2 URLs, a "private" and a "public". The private will be a 10.xxx address, and the public will be an "ec2-xxx" domain. Right now, we're interested in that public domain. Copy it. It'll be something inscrutable like "ec2-174-129-164-113.compute-1.amazonaws.com". From your machine \-\- NOT in your RDP screen but your "this is where I pay my bills and search for recipes and play Elmo games with my kids" machine,&nbsp; Paste that into your browser. It'll be something like "[[http://ec2-174-129-164-113.compute-1.amazonaws.com/test.cfm|]]".
+If you've followed all of the above, a test .cfm page loads correctly at localhost. Now we need to ensure it's available publicly. On your AWS console, click on your instance. In the bottom frame, you'll see 2 URLs, a "private" and a "public". The private will be a 10.xxx address, and the public will be an "ec2-xxx" domain. Right now, we're interested in that public domain. Copy it. It'll be something inscrutable like "ec2-174-129-164-113.compute-1.amazonaws.com". From your machine -- NOT in your RDP screen but your "this is where I pay my bills and search for recipes and play Elmo games with my kids" machine,&nbsp; Paste that into your browser. It'll be something like "[[http://ec2-174-129-164-113.compute-1.amazonaws.com/test.cfm|]]".
 
 You should get the current date and time, similar to what you saw when running from localhost a few minutes ago
 
@@ -178,4 +178,4 @@ You now ask yourself: is this a good "source" from which to build future servers
 
 Grab another Big Hoppy Monster, go kiss your spouse, and sleep on it. You're building a server. You want the right tools. You've earned some cred. Go kiss the kids and tell them that Daddy/Mommy kicked some ass tonight.
 
-*Next up: we bundle this server into an AMI*. This is the magic \-\- and the terror \-\- of cloud computing. You can now spin up 1, or a 1000+, servers. In a few clicks.
+*Next up: we bundle this server into an AMI*. This is the magic -- and the terror -- of cloud computing. You can now spin up 1, or a 1000+, servers. In a few clicks.
