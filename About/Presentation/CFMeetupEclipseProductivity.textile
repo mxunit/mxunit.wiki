@@ -58,7 +58,7 @@ h2. Mylyn Links
 h4. Official Links
 
 
-[Mylyn Home Page|http://www.eclipse.org/mylyn/]]
+[[Mylyn Home Page|http://www.eclipse.org/mylyn/]]
 
 [[Mylyn 3.0 Video|http://live.eclipse.org/node/573]] (older but excellent)
 
