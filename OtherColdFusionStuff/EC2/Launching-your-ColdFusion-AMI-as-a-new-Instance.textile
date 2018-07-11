@@ -1,5 +1,3 @@
-{toc}
-
 h1. Launching your instance
 
 Previously, you created an AMI based on the ColdFusion server you built. After a while, that AMI will be available for you, from which you can launch multiple new instances.
