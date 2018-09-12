@@ -14,7 +14,7 @@ We will use the MXUnit example found in  the installation package mxunit/samples
 The syntax for generating the various types of output is:
 
 ```<cfset output = results.getResultsOutput( ['html', 'extjs', 'xml', 'junitxml', 'query', 'array'] ) />
-<cfoutput>#output#<cfoutput>
+<cfoutput>#output#</cfoutput>
 ```
 Note: Since the above query and array types are complex data structures, you will get an error by trying to print those directly, as illustrated above. You most likely be computing other outputs if you use those types.
 
