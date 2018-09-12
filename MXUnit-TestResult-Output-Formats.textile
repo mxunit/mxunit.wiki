@@ -27,7 +27,7 @@ Note that in order to toggle between HTML and ExtJs format, pass in a URL.output
 The HTML output is basic preformatted HTML:
 
 ```
-<cfoutput>#results.getResultsOutput( 'html' )#<cfoutput>
+<cfoutput>#results.getResultsOutput( 'html' )#</cfoutput>
 ```
 
 !assets/outputs-1.png!
@@ -39,7 +39,7 @@ The HTML output is basic preformatted HTML:
 ExtJs is a rich user interface set of APIs written in JavaScript.
 
 ```
-<cfoutput>#results.getResultsOutput( 'extjs' )#<cfoutput>
+<cfoutput>#results.getResultsOutput( 'extjs' )#</cfoutput>
 ```
 
 !assets/outputs-2.png!
@@ -51,7 +51,7 @@ This is basic raw XML format that can be transformed into custom HTML output.
 
 
 ```
-<cfoutput>#results.getResultsOutput( 'xml' )#<cfoutput>
+<cfoutput>#results.getResultsOutput( 'xml' )#</cfoutput>
 ```
 
 !assets/outputs-3.png!
@@ -63,7 +63,7 @@ This is basic raw XML format that can be transformed into custom HTML output.
 This is an XML format that is used by [[Ant's JunitReport Task|http://ant.apache.org/manual/OptionalTasks/junitreport.html]]. Also see the MXUnit Ant Task for usage information.
 
 ```
-<cfoutput>#results.getResultsOutput( 'junitxml' )#<cfoutput>
+<cfoutput>#results.getResultsOutput( 'junitxml' )#</cfoutput>
 ```
 
 !assets/outputs-4.png!
