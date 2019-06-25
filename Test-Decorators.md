@@ -42,7 +42,7 @@ You could imagine getting a little more sophisticated with the data you pass in 
 Rather than alphabetical order, run your tests in an arbitrary order with this decorator by adding a numerical "order" attribute to each test case in your suite. E.g.:
 
 ```
-<cfcomponent extends="mxunit.framework.TestCase" mxunit:decorators="mxunit.framework.decorators.OrderedTestsDecorator"> 
+<cfcomponent extends="mxunit.framework.TestCase" mxunit:decorators="mxunit.framework.decorators.OrderedTestDecorator"> 
 
   <cffunction name="myTest1" order="2">...</cffunction>
 
